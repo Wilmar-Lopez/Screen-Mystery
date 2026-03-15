@@ -1,0 +1,1506 @@
+/* ==============================
+   CATALOG MAIN STYLES
+================================*/
+.catalog-main {
+  padding: 80px 20px 20px;
+  min-height: calc(100vh - 160px);
+  flex: 1;
+}
+
+/* ==============================
+   GENRES AND CARDS
+================================*/
+.genre-section {
+  margin-bottom: 40px;
+  padding: 15px 0;
+}
+
+.genre-section h2 {
+  color: #e63946;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  text-align: center;
+  border-bottom: 2px solid #e63946;
+  padding-bottom: 8px;
+}
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.card {
+  width: 240px;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #2a2a2a;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 2px solid #e63946;
+}
+
+.card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.card figcaption {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 12px 8px;
+  background-color: #1b1b1b;
+  color: #f2f2f2;
+  transition: background-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(230, 57, 70, 0.3);
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card:hover figcaption {
+  background-color: #e63946;
+}
+
+/* ==============================
+   SHOW/HIDE BUTTONS
+================================*/
+.show-more, .go-back {
+  display: block;
+  padding: 10px 25px;
+  margin: 15px auto;
+  border-radius: 8px;
+  border: none;
+  background-color: #e63946;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.show-more:hover, .go-back:hover {
+  background-color: #007bff;
+  transform: scale(1.05);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==============================
+   MODAL
+================================*/
+.modal {
+  width: 85%;
+  max-width: 900px;
+  border: none;
+  border-radius: 15px;
+  padding: 20px;
+  background-color: #2a2a2a;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  border: 2px solid #e63946;
+}
+
+.modal[open] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.modal-content {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.modal-img {
+  width: 280px;
+  height: 370px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.modal-info {
+  flex: 1;
+}
+
+.modal-info h2 {
+  margin: 0 0 12px 0;
+  font-size: 1.8rem;
+  color: #e63946;
+  border-bottom: 2px solid #e63946;
+  padding-bottom: 6px;
+}
+
+.modal-info p {
+  margin: 10px 0;
+  font-size: 1rem;
+  color: #f2f2f2;
+}
+
+.modal-info strong {
+  color: #e63946;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.modal-buttons button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: #e63946;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+  flex: 1;
+  min-width: 150px;
+}
+
+.modal-buttons button:hover {
+  background-color: #007bff;
+  transform: translateY(-2px);
+}
+
+.modal iframe {
+  width: 100%;
+  height: 320px;
+  border-radius: 10px;
+  margin-top: 12px;
+  border: 2px solid #333;
+}
+
+.close-btn {
+  align-self: flex-end;
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  color: #e63946;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  padding: 4px;
+  line-height: 1;
+}
+
+.close-btn:hover {
+  color: #007bff;
+}
+
+.modal::backdrop {
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(5px);
+}
+
+/* ==============================
+   MINI MENÚ LATERAL
+================================*/
+#miniMenu {
+  position: fixed;
+  top: 100px;
+  left: 0;
+  background-color: rgba(43, 43, 43, 0.95);
+  padding: 15px 10px;
+  border-radius: 0 12px 12px 0;
+  z-index: 999;
+  border: 2px solid #e63946;
+  border-left: none;
+  backdrop-filter: blur(10px);
+  margin: 0;
+}
+
+#miniMenu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#miniMenu li {
+  margin: 8px 0;
+}
+
+#miniMenu a {
+  color: #f2f2f2;
+  text-decoration: none;
+  font-weight: 600;
+  display: block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  text-align: center;
+  min-width: 110px;
+}
+
+#miniMenu a:hover {
+  background: linear-gradient(135deg, #e63946, #007bff);
+  color: #fff;
+  transform: translateX(3px);
+  box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+}
+
+#miniMenu a.active {
+  background: linear-gradient(135deg, #e63946, #007bff);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+  transform: translateX(5px);
+}
+
+/* Scroll suave */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ==============================
+   FOOTER
+================================*/
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.footer {
+  background-color: #0b0b0b;
+  color: #f2f2f2;
+  padding: 25px 20px;
+  text-align: center;
+  border-top: 3px solid #e63946;
+  box-shadow: 0 -3px 15px rgba(255, 0, 0, 0.3);
+  font-family: 'Poppins', sans-serif;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: auto;
+}
+
+.footer-title {
+  font-size: 1.6em;
+  margin-bottom: 8px;
+  color: #e63946;
+}
+
+.footer-text { 
+  color: #d9d9d9; 
+  margin-bottom: 15px;
+}
+
+.footer-copy { 
+  color: #888; 
+  margin-top: 15px;
+}
+
+/* ==============================
+   INFORMACIÓN DEL CREADOR
+================================*/
+.creator-info {
+  margin: 15px 0;
+  color: #f2f2f2;
+  font-size: 0.9em;
+}
+
+.creator-info h3 {
+  font-size: 1.1em;
+  margin-bottom: 5px;
+  color: #e63946;
+}
+
+.creator-info p {
+  margin: 3px 0;
+  color: #d9d9d9;
+}
+
+.creator-info a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.creator-info a:hover {
+  color: #e63946;
+}
+
+/* ==============================
+   MODO CLARO
+================================*/
+body.light-mode .catalog-main {
+  background-color: #f8f8f8;
+}
+
+body.light-mode .genre-section h2 {
+  color: #e63946;
+  border-bottom-color: #e63946;
+}
+
+body.light-mode .card {
+  background-color: #fff;
+  border-color: #e63946;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+body.light-mode .card figcaption {
+  background-color: #f8f8f8;
+  color: #333;
+}
+
+body.light-mode .card:hover figcaption {
+  background-color: #e63946;
+  color: #fff;
+}
+
+body.light-mode #miniMenu {
+  background-color: rgba(248, 248, 248, 0.95);
+  border-color: #e63946;
+  border-left: none;
+}
+
+body.light-mode #miniMenu a {
+  color: #333;
+}
+
+body.light-mode #miniMenu a:hover,
+body.light-mode #miniMenu a.active {
+  background: linear-gradient(135deg, #e63946, #007bff);
+  color: #fff;
+}
+
+body.light-mode .modal {
+  background-color: #f8f8f8;
+  color: #333;
+  border-color: #e63946;
+}
+
+body.light-mode .modal-info p {
+  color: #333;
+}
+
+body.light-mode .modal-info h2 {
+  color: #e63946;
+}
+
+body.light-mode .modal-buttons button {
+  background-color: #e63946;
+  color: #fff;
+}
+
+body.light-mode .modal-buttons button:hover {
+  background-color: #007bff;
+}
+
+body.light-mode .close-btn {
+  color: #e63946;
+}
+
+body.light-mode .close-btn:hover {
+  color: #007bff;
+}
+
+body.light-mode .footer {
+  background-color: #e0e0e0;
+  color: #111;
+  border-top-color: #e63946;
+  box-shadow: 0 -3px 15px rgba(230, 57, 70, 0.3);
+}
+
+body.light-mode .footer-title {
+  color: #e63946;
+}
+
+body.light-mode .footer-text {
+  color: #555;
+}
+
+body.light-mode .footer-copy {
+  color: #666;
+}
+
+body.light-mode .creator-info {
+  color: #111;
+}
+
+body.light-mode .creator-info p {
+  color: #555;
+}
+
+body.light-mode .creator-info a {
+  color: #007bff;
+}
+
+body.light-mode .creator-info a:hover {
+  color: #e63946;
+}
+
+/* ==============================
+   ANIMACIONES PARA NOTIFICACIONES
+================================*/
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOut {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+.custom-notification {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  background: #e63946;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  z-index: 10000;
+  animation: slideIn 0.3s ease;
+  box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ==============================
+   RESPONSIVE ADJUSTMENTS
+================================*/
+@media (max-width: 768px) {
+  .catalog-main {
+    padding: 70px 15px 15px;
+  }
+  
+  #miniMenu {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    border-left: 2px solid #e63946;
+  }
+  
+  .cards-container {
+    justify-content: center;
+  }
+  
+  .card {
+    width: 250px;
+  }
+}
+
+@media (max-width: 480px) {
+  .catalog-main {
+    padding: 60px 10px 10px;
+  }
+  
+  .card {
+    width: 100%;
+    max-width: 280px;
+  }
+  
+  .footer {
+    padding: 20px 15px;
+  }
+}
+
+/* ==============================
+   ESTILOS MEJORADOS PARA MODALES DE LOGIN REQUERIDO - VERSIÓN SUPER CENTRADA
+================================*/
+.login-required-modal.improved-modal {
+    width: 380px;
+    max-width: 90%;
+    border: none;
+    border-radius: 20px;
+    padding: 0;
+    background: linear-gradient(135deg, #2a2a2a, #1b1b1b);
+    color: #fff;
+    text-align: center;
+    border: 2px solid #e63946;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+}
+
+.improved-modal-content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.modal-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-icon {
+    font-size: 2.5rem;
+}
+
+.modal-title {
+    color: #e63946;
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.modal-body {
+    margin: 5px 0;
+}
+
+.modal-message {
+    color: #f2f2f2;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0;
+    text-align: center;
+    max-width: 320px;
+}
+
+.improved-modal-footer {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 15px;
+    width: 100%;
+    max-width: 280px;
+}
+
+.improved-btn-primary {
+    background: linear-gradient(135deg, #e63946, #c1121f);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    flex: 1;
+    min-width: 140px;
+    white-space: nowrap;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.improved-btn-primary:hover {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    transform: translateY(-2px);
+}
+
+.improved-btn-secondary {
+    background: linear-gradient(135deg, #666, #555);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    flex: 1;
+    min-width: 140px;
+    white-space: nowrap;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.improved-btn-secondary:hover {
+    background: linear-gradient(135deg, #777, #666);
+    transform: translateY(-2px);
+}
+
+/* Modo claro para modales mejorados */
+body.light-mode .login-required-modal.improved-modal {
+    background: linear-gradient(135deg, #ffffff, #f8f9fa);
+    color: #333;
+    border-color: #e63946;
+}
+
+body.light-mode .modal-title {
+    color: #e63946;
+}
+
+body.light-mode .modal-message {
+    color: #555;
+}
+
+/* Animación de entrada mejorada */
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.login-required-modal.improved-modal {
+    animation: modalSlideIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Responsive para modales */
+@media (max-width: 480px) {
+    .improved-modal-content {
+        padding: 20px;
+    }
+    
+    .improved-modal-footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .improved-btn-primary,
+    .improved-btn-secondary {
+        min-width: 100%;
+    }
+    
+    .modal-title {
+        font-size: 1.5rem;
+    }
+    
+    .modal-message {
+        font-size: 1rem;
+    }
+}
+
+/* ==============================
+   ESTILOS PARA BÚSQUEDA EN TIEMPO REAL
+================================*/
+.search-hidden {
+    display: none !important;
+}
+
+.search-results-counter {
+    position: fixed;
+    top: 120px;
+    right: 20px;
+    background: #e63946;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 999;
+    box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+    animation: slideInNotification 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.clear-search {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+}
+
+.clear-search:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Efecto de resaltado para resultados */
+.card.search-highlight {
+    animation: pulseHighlight 1.5s ease-in-out;
+    box-shadow: 0 0 20px rgba(0, 123, 255, 0.5);
+}
+
+@keyframes pulseHighlight {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+@keyframes slideInNotification {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mejorar el input de búsqueda */
+.search-input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+}
+
+/* Modo claro para elementos de búsqueda */
+body.light-mode .search-results-counter {
+    background: #e63946;
+    color: white;
+}
+
+/* ==============================
+   ESTILOS CARRITO DE COMPRAS
+================================*/
+
+/* BOTÓN FLOTANTE DEL CARRITO */
+.carrito-flotante {
+    position: fixed;
+    left: 20px;
+    bottom: 30px;
+    background: linear-gradient(135deg, #e63946, #c1121f);
+    border: none;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(230, 57, 70, 0.4);
+    transition: all 0.3s ease;
+    flex-direction: column;
+}
+
+.carrito-flotante:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(230, 57, 70, 0.6);
+}
+
+.carrito-contador {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #007bff;
+    color: white;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #1b1b1b;
+}
+
+/* BARRA LATERAL DEL CARRITO */
+.carrito-lateral {
+    position: fixed;
+    left: -400px;
+    top: 0;
+    width: 380px;
+    height: 100vh;
+    background: #2a2a2a;
+    z-index: 1000;
+    transition: left 0.3s ease;
+    border-right: 3px solid #e63946;
+    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.carrito-lateral.abierto {
+    left: 0;
+}
+
+.carrito-header {
+    background: #1b1b1b;
+    padding: 20px;
+    border-bottom: 2px solid #e63946;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.carrito-header h3 {
+    color: #e63946;
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.cerrar-carrito {
+    background: none;
+    border: none;
+    color: #e63946;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 5px;
+    transition: color 0.3s;
+}
+
+.cerrar-carrito:hover {
+    color: #007bff;
+}
+
+.carrito-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+.carrito-item {
+    display: flex;
+    align-items: center;
+    background: rgba(43, 43, 43, 0.8);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #444;
+    transition: all 0.3s ease;
+}
+
+.carrito-item:hover {
+    border-color: #e63946;
+    transform: translateX(5px);
+}
+
+.carrito-item img {
+    width: 50px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-right: 12px;
+}
+
+.item-info {
+    flex: 1;
+}
+
+.item-info h4 {
+    color: #f2f2f2;
+    margin: 0 0 5px 0;
+    font-size: 0.9rem;
+}
+
+.item-info p {
+    color: #aaa;
+    margin: 0 0 5px 0;
+    font-size: 0.8rem;
+}
+
+.item-price {
+    color: #00ff88;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.btn-eliminar-item {
+    background: #e63946;
+    border: none;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-eliminar-item:hover {
+    background: #c1121f;
+    transform: scale(1.1);
+}
+
+.carrito-vacio {
+    text-align: center;
+    color: #aaa;
+    padding: 40px 20px;
+}
+
+.carrito-vacio p {
+    margin: 10px 0;
+}
+
+.carrito-footer {
+    background: #1b1b1b;
+    padding: 20px;
+    border-top: 2px solid #444;
+}
+
+.carrito-total {
+    text-align: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: rgba(0, 123, 255, 0.1);
+    border-radius: 8px;
+    border: 1px solid #007bff;
+}
+
+.carrito-total strong {
+    color: #00ff88;
+    font-size: 1.2rem;
+}
+
+.btn-comprar-carrito {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #00ff88, #007bff);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-comprar-carrito:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+}
+
+.btn-vaciar-carrito {
+    width: 100%;
+    padding: 12px;
+    background: rgba(230, 57, 70, 0.2);
+    color: #e63946;
+    border: 1px solid #e63946;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-vaciar-carrito:hover {
+    background: #e63946;
+    color: white;
+}
+
+/* OVERLAY PARA CERRAR AL HACER CLICK FUERA */
+.carrito-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: none;
+}
+
+.carrito-overlay.activo {
+    display: block;
+}
+
+/* MODO CLARO */
+body.light-mode .carrito-lateral {
+    background: #f8f8f8;
+    border-right-color: #e63946;
+}
+
+body.light-mode .carrito-header {
+    background: #e0e0e0;
+    border-bottom-color: #e63946;
+}
+
+body.light-mode .carrito-header h3 {
+    color: #e63946;
+}
+
+body.light-mode .carrito-item {
+    background: white;
+    border-color: #ddd;
+}
+
+body.light-mode .item-info h4 {
+    color: #333;
+}
+
+body.light-mode .carrito-footer {
+    background: #e0e0e0;
+}
+
+body.light-mode .btn-vaciar-carrito {
+    background: rgba(230, 57, 70, 0.1);
+    color: #e63946;
+}
+
+body.light-mode .btn-vaciar-carrito:hover {
+    background: #e63946;
+    color: white;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .carrito-lateral {
+        width: 100vw;
+        left: -100vw;
+    }
+    
+    .carrito-flotante {
+        left: 15px;
+        bottom: 20px;
+        width: 60px;
+        height: 60px;
+        font-size: 20px;
+    }
+    
+    .carrito-contador {
+        width: 22px;
+        height: 22px;
+        font-size: 11px;
+    }
+}
+
+/* ==============================
+   ESTILOS BONITOS PARA BOTONES DE PEDIDOS
+================================*/
+
+/* 🆕 NUEVO: Estilos bonitos para los botones de pedidos */
+.pedido-acciones {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-generar-codigo {
+    background: linear-gradient(135deg, #00ff88, #007bff);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    flex: 1;
+    min-width: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-generar-codigo:hover {
+    background: linear-gradient(135deg, #00e67a, #0056b3);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 255, 136, 0.4);
+}
+
+.btn-generar-codigo:active {
+    transform: translateY(0);
+}
+
+.btn-eliminar-pedido {
+    background: linear-gradient(135deg, #e63946, #c1121f);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    flex: 1;
+    min-width: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-eliminar-pedido:hover {
+    background: linear-gradient(135deg, #d63031, #a00d1a);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(230, 57, 70, 0.4);
+}
+
+.btn-eliminar-pedido:active {
+    transform: translateY(0);
+}
+
+.btn-icon {
+    font-size: 1.1rem;
+}
+
+.codigo-pedido {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 123, 255, 0.1));
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+    border: 2px solid #00ff88;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 15px rgba(0, 255, 136, 0.2);
+    transition: all 0.3s ease;
+}
+
+.codigo-pedido:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 255, 136, 0.3);
+}
+
+.codigo-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+}
+
+.codigo-info {
+    flex: 1;
+}
+
+.codigo-info strong {
+    color: #00ff88;
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.codigo-info small {
+    color: #aaa;
+    font-size: 0.85rem;
+}
+
+/* Modo claro para los botones bonitos */
+body.light-mode .btn-generar-codigo {
+    background: linear-gradient(135deg, #00b894, #007bff);
+    box-shadow: 0 4px 15px rgba(0, 184, 148, 0.3);
+}
+
+body.light-mode .btn-generar-codigo:hover {
+    background: linear-gradient(135deg, #00a085, #0056b3);
+}
+
+body.light-mode .btn-eliminar-pedido {
+    background: linear-gradient(135deg, #e63946, #d63031);
+    box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+}
+
+body.light-mode .btn-eliminar-pedido:hover {
+    background: linear-gradient(135deg, #c1121f, #b71540);
+}
+
+body.light-mode .codigo-pedido {
+    background: linear-gradient(135deg, rgba(0, 184, 148, 0.1), rgba(0, 123, 255, 0.1));
+    border-color: #00b894;
+}
+
+body.light-mode .codigo-info strong {
+    color: #00b894;
+}
+
+body.light-mode .codigo-info small {
+    color: #666;
+}
+
+/* Responsive para botones */
+@media (max-width: 480px) {
+    .pedido-acciones {
+        flex-direction: column;
+    }
+    
+    .btn-generar-codigo,
+    .btn-eliminar-pedido {
+        min-width: 100%;
+        padding: 15px 20px;
+    }
+}
+
+/* ==============================
+   ESTILOS MEJORADOS PARA ESTADOS DE PEDIDOS
+================================*/
+.estado-pedido {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-left: 10px;
+}
+
+.estado-pedido.pendiente {
+    background: linear-gradient(135deg, #ffd700, #ffa500);
+    color: #000;
+    border: 2px solid #ffa500;
+    box-shadow: 0 2px 8px rgba(255, 165, 0, 0.3);
+}
+
+.estado-pedido.pagado {
+    background: linear-gradient(135deg, #00ff88, #00b894);
+    color: white;
+    border: 2px solid #00b894;
+    box-shadow: 0 2px 8px rgba(0, 255, 136, 0.3);
+}
+
+/* Para modo claro */
+body.light-mode .estado-pedido.pendiente {
+    background: linear-gradient(135deg, #fff3cd, #ffd700);
+    color: #856404;
+    border-color: #ffd700;
+}
+
+body.light-mode .estado-pedido.pagado {
+    background: linear-gradient(135deg, #d4edda, #00b894);
+    color: #155724;
+    border-color: #00b894;
+}
+
+
+
+
+/* ==============================
+   ESTILOS PARA CONTENIDO DINÁMICO
+================================*/
+
+/* Ocultar menú lateral para Animes */
+body.tipo-animes #miniMenu {
+    display: none !important;
+}
+
+/* Estados activos del menú superior */
+.nav-tipo-contenido.active {
+    color: #e63946 !important;
+    border-bottom: 2px solid #e63946 !important;
+}
+
+/* Contenedor de contenido dinámico */
+#contenidoDinamico {
+    width: 100%;
+}
+
+/* Sección de animes */
+.animes-section h2 {
+    color: #e63946;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 2px solid #e63946;
+    padding-bottom: 8px;
+}
+
+/* Mensaje cuando no hay contenido */
+.no-contenido {
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(43, 43, 43, 0.8);
+    border-radius: 15px;
+    border: 2px solid #e63946;
+    margin: 40px auto;
+    max-width: 600px;
+}
+
+.no-contenido h2 {
+    color: #e63946;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.no-contenido p {
+    color: #f2f2f2;
+    font-size: 1.1rem;
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+/* Transiciones suaves */
+.genre-section, .animes-section {
+    transition: opacity 0.3s ease;
+}
+
+/* Modo claro */
+body.light-mode .nav-tipo-contenido.active {
+    color: #e63946 !important;
+    border-bottom-color: #e63946 !important;
+}
+
+body.light-mode .no-contenido {
+    background: rgba(248, 248, 248, 0.9);
+    color: #333;
+}
+
+body.light-mode .no-contenido p {
+    color: #555;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .no-contenido {
+        margin: 20px;
+        padding: 40px 20px;
+    }
+    
+    .no-contenido h2 {
+        font-size: 1.5rem;
+    }
+}
+
+
+/* ==============================
+   ESTILOS PARA CONTENIDO DINÁMICO
+================================*/
+
+/* Ocultar menú lateral para Animes */
+body.tipo-animes #miniMenu {
+    display: none !important;
+}
+
+/* Estados activos del menú superior */
+.nav-tipo-contenido.active {
+    color: #e63946 !important;
+    border-bottom: 2px solid #e63946 !important;
+}
+
+/* Contenedor de contenido dinámico */
+#contenidoDinamico {
+    width: 100%;
+}
+
+/* Sección de animes */
+.animes-section h2 {
+    color: #e63946;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 2px solid #e63946;
+    padding-bottom: 8px;
+}
+
+/* Mensaje cuando no hay contenido */
+.no-contenido {
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(43, 43, 43, 0.8);
+    border-radius: 15px;
+    border: 2px solid #e63946;
+    margin: 40px auto;
+    max-width: 600px;
+}
+
+.no-contenido h2 {
+    color: #e63946;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.no-contenido p {
+    color: #f2f2f2;
+    font-size: 1.1rem;
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+/* Transiciones suaves */
+.genre-section, .animes-section {
+    transition: opacity 0.3s ease;
+}
+
+/* Modo claro */
+body.light-mode .nav-tipo-contenido.active {
+    color: #e63946 !important;
+    border-bottom-color: #e63946 !important;
+}
+
+body.light-mode .no-contenido {
+    background: rgba(248, 248, 248, 0.9);
+    color: #333;
+}
+
+body.light-mode .no-contenido p {
+    color: #555;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .no-contenido {
+        margin: 20px;
+        padding: 40px 20px;
+    }
+    
+    .no-contenido h2 {
+        font-size: 1.5rem;
+    }
+}
+
+
+/* ==============================
+   ESTILOS PARA CONTENIDO DINÁMICO
+================================*/
+
+/* Ocultar menú lateral para Animes */
+body.tipo-animes #miniMenu {
+    display: none !important;
+}
+
+/* Estados activos del menú superior */
+.nav-tipo-contenido.active {
+    color: #e63946 !important;
+    border-bottom: 2px solid #e63946 !important;
+}
+
+/* Contenedores de contenido */
+#contenidoDinamico {
+    width: 100%;
+    display: none; /* Oculto por defecto */
+}
+
+#contenidoPeliculas {
+    width: 100%;
+    display: block; /* Visible por defecto */
+}
+
+/* Sección de animes */
+.animes-section h2 {
+    color: #e63946;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 2px solid #e63946;
+    padding-bottom: 8px;
+}
+
+/* Modo claro */
+body.light-mode .nav-tipo-contenido.active {
+    color: #e63946 !important;
+    border-bottom-color: #e63946 !important;
+}

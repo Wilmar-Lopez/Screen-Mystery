@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Confirmado - Pantalla Misteriosa</title>
+    <link rel="icon" href="./Imagenes/cuadro.jpeg" type="image/jpeg">
+
+    <link rel="stylesheet" href="./ScreenMystery.css">
+    <style>
+        .confirmation-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1b1b1b, #2a2a2a);
+            padding: 20px;
+        }
+
+        .confirmation-card {
+            background: rgba(43, 43, 43, 0.95);
+            padding: 50px 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 3px solid #00ff88;
+            box-shadow: 0 15px 40px rgba(0, 255, 136, 0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .confirmation-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 1s ease infinite;
+        }
+
+        .confirmation-title {
+            color: #00ff88;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .confirmation-message {
+            color: #f2f2f2;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .confirmation-benefits {
+            background: rgba(0, 255, 136, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .confirmation-benefits h3 {
+            color: #00ff88;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .confirmation-benefits ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .confirmation-benefits li {
+            color: #f2f2f2;
+            margin: 10px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .confirmation-benefits li:before {
+            content: "✓";
+            color: #00ff88;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .btn-confirmation {
+            background: linear-gradient(135deg, #00ff88, #007bff);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .btn-confirmation:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 255, 136, 0.4);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Modo claro */
+        body.light-mode .confirmation-container {
+            background: linear-gradient(135deg, #f8f8f8, #e0e0e0);
+        }
+
+        body.light-mode .confirmation-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: #00ff88;
+        }
+
+        body.light-mode .confirmation-message {
+            color: #333;
+        }
+
+        body.light-mode .confirmation-benefits {
+            background: rgba(0, 255, 136, 0.05);
+        }
+
+        body.light-mode .confirmation-benefits li {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR (igual que otras páginas) -->
+    <header class="navbar">
+        <section class="logo">
+            <img src="./Imagenes/cuadro.jpeg" alt="Logo" class="logo-img">
+            <span class="page-name">Pantalla Misteriosa</span>
+        </section>
+
+        <nav class="nav-center">
+            <a href="./ScreenMystery.html">Inicio</a>
+            <a href="./Catalogo.html">Películas</a>
+            <a href="#">Series</a>
+            <a href="#">Animes</a>
+        </nav>
+
+        <section class="controls">
+            <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema">
+                <span class="sun">🌙</span>
+                <span class="moon">☀️</span>
+            </button>
+            <button class="lang-btn">Español / English</button>
+            <button class="login-btn">Iniciar Sesión</button>
+        </section>
+    </header>
+
+    <!-- CONTENIDO DE CONFIRMACIÓN -->
+    <main class="confirmation-container">
+        <section class="confirmation-card">
+            <div class="confirmation-icon">🎉</div>
+            <h1 class="confirmation-title">¡Email Confirmado!</h1>
+            <p class="confirmation-message">
+                Tu cuenta ha sido verificada exitosamente. Ahora tienes acceso completo a todas las funciones de Pantalla Misteriosa.
+            </p>
+
+            <div class="confirmation-benefits">
+                <h3>🎁 Ahora puedes:</h3>
+                <ul>
+                    <li>Comprar películas y series</li>
+                    <li>Guardar tus favoritos</li>
+                    <li>Recibir recomendaciones personalizadas</li>
+                    <li>Acceder a contenido exclusivo</li>
+                    <li>Gestionar tu perfil completo</li>
+                </ul>
+            </div>
+
+            <button class="btn-confirmation" id="btnComenzar">Comenzar a Explorar 🚀</button>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('btnComenzar').addEventListener('click', function() {
+            // Redirigir al catálogo principal
+            window.location.href = './Catalogo.html';
+        });
+
+        // También aplicar el tema guardado
+        const themeToggle = document.querySelector(".theme-toggle");
+        const body = document.body;
+        const sun = themeToggle.querySelector(".sun");
+        const moon = themeToggle.querySelector(".moon");
+
+        // Cargar tema desde localStorage
+        if (localStorage.getItem("theme") === "light") {
+            body.classList.add("light-mode");
+            sun.style.display = "none";
+            moon.style.display = "inline";
+        } else {
+            body.classList.remove("light-mode");
+            sun.style.display = "inline";
+            moon.style.display = "none";
+        }
+
+        // Alternar tema
+        themeToggle.addEventListener("click", () => {
+            body.classList.toggle("light-mode");
+            const isLight = body.classList.contains("light-mode");
+            
+            sun.style.display = isLight ? "none" : "inline";
+            moon.style.display = isLight ? "inline" : "none";
+            
+            localStorage.setItem("theme", isLight ? "light" : "dark");
+        });
+    </script>
+</body>
+</html>

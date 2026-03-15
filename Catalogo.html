@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo - Pantalla Misteriosa</title>
+  <link rel="icon" href="./Imagenes/cuadro.jpeg" type="image/jpeg">
+
+  <link rel="stylesheet" href="./ScreenMystery.css">
+  <link rel="stylesheet" href="Catalogo.css">
+  <link rel="stylesheet" href="./auth.css">
+</head>
+<body>
+  <!-- NAVBAR COMPLETO -->
+  <header class="navbar">
+    <section class="logo">
+      <img src="./Imagenes/cuadro.jpeg" alt="Logo" class="logo-img">
+      <span class="page-name">Pantalla Misteriosa</span>
+    </section>
+
+    <!-- MENÚ MODIFICADO PARA CONTENIDO DINÁMICO -->
+    <nav class="nav-center">
+      <a href="./ScreenMystery.html">Inicio</a>
+      <a href="#" class="nav-tipo-contenido active" data-tipo="peliculas">Películas</a>
+      <a href="#" class="nav-tipo-contenido" data-tipo="series">Series</a>
+      <a href="#" class="nav-tipo-contenido" data-tipo="animes">Animes</a>
+    </nav>
+
+    <section class="controls">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema">
+        <span class="sun">🌙</span>
+        <span class="moon">☀️</span>
+      </button>
+      <button class="lang-btn">Español / English</button>
+      <button class="login-btn">Iniciar Sesión</button>
+    </section>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL DINÁMICO -->
+  <main class="catalog-main">
+    <!-- MENÚ LATERAL (solo para Películas y Series) -->
+    <nav id="miniMenu" class="menu-lateral">
+      <ul id="menuLateralLista">
+        <!-- Se llena dinámicamente -->
+      </ul>
+    </nav>
+
+    <!-- CONTENEDOR PARA CONTENIDO DINÁMICO -->
+    <div id="contenidoDinamico">
+      <!-- Aquí se carga el contenido dinámico (Series/Animes) -->
+    </div>
+
+    <!-- CONTENIDO ORIGINAL DE PELÍCULAS (SIEMPRE VISIBLE) -->
+    <div id="contenidoPeliculas">
+      <!-- SECCIÓN ROMANCE -->
+      <section id="romance" class="genre-section" data-genre="romance">
+        <h2>Romance</h2>
+        <section class="cards-container">
+          <figure class="card" data-title="Culpa Nuestra" data-img="./Imagenes/romance/Culpa-Nuestra.jpeg" data-author="Mercedes Ron" data-year="2023" data-price="12.99" data-video="https://drive.google.com/file/d/1kxWKtTV2I3uAVdKOGJ5-GaDW7omljlqL/preview">
+            <img src="./Imagenes/romance/Culpa-Nuestra.jpeg" alt="Culpa Nuestra">
+            <figcaption>Culpa Nuestra</figcaption>
+          </figure>
+          <figure class="card" data-title="A Pesar de Ti" data-img="./Imagenes/romance/Apesar-de-Ti.jpeg" data-author="Colleen Hoover" data-year="2023" data-price="11.99" data-video="https://drive.google.com/file/d/1KWsAw99vPPT4e_5zI9IYkaD9yhP-0kVJ/preview">
+            <img src="./Imagenes/romance/Apesar-de-Ti.jpeg" alt="A Pesar de Ti">
+            <figcaption>A Pesar de Ti</figcaption>
+          </figure>
+          <figure class="card" data-title="Como Si Fuera la Primera Vez" data-img="./Imagenes/romance/Como-Si-Fuera-la-Primera-vez.jpg" data-author="Adam Sandler, Drew Barrymore" data-year="2004" data-price="9.99" data-video="https://drive.google.com/file/d/1Qz9aYc9rdpq4i1Sf95JJOdOnB4-l913W/preview">
+            <img src="./Imagenes/romance/Como-Si-Fuera-la-Primera-vez.jpg" alt="Como Si Fuera la Primera Vez">
+            <figcaption>Como Si Fuera la Primera Vez</figcaption>
+          </figure>
+          <!-- Tarjetas ocultas -->
+          <figure class="card hidden" data-title="Desconocidos" data-img="./Imagenes/romance/Desconocidos.jpg" data-author="Andrew Haigh" data-year="2023" data-price="13.99" data-video="https://drive.google.com/file/d/1ew63pimkcJ-LDDn0b5Aes8sDSpRlYe91/preview">
+            <img src="./Imagenes/romance/Desconocidos.jpg" alt="Desconocidos">
+            <figcaption>Desconocidos</figcaption>
+          </figure>
+          <figure class="card hidden" data-title="Descubriendo el Amor" data-img="./Imagenes/romance/Descubriendo-el-Amor.jpg" data-author="Director Desconocido" data-year="2022" data-price="10.99" data-video="https://drive.google.com/file/d/1A11XdwqhjqJNqKV8VFgGhLJYpgWeJXKq/preview">
+            <img src="./Imagenes/romance/Descubriendo-el-Amor.jpg" alt="Descubriendo el Amor">
+            <figcaption>Descubriendo el Amor</figcaption>
+          </figure>
+          <figure class="card hidden" data-title="La Idea de Ti" data-img="./Imagenes/romance/La-Idea-de-Ti.png" data-author="Amazon Original" data-year="2024" data-price="14.99" data-video="https://drive.google.com/file/d/14puUk1hAkUHGnZqaOiLjBogjk14xqtPX/preview">
+            <img src="./Imagenes/romance/La-Idea-de-Ti.png" alt="La Idea de Ti">
+            <figcaption>La Idea de Ti</figcaption>
+          </figure>
+        </section>
+        <button class="show-more">Ver más</button>
+        <button class="go-back hidden">Volver</button>
+      </section>
+
+      <!-- SECCIÓN COMEDIA -->
+      <section id="comedia" class="genre-section" data-genre="comedia">
+        <h2>Comedia</h2>
+        <section class="cards-container">
+          <figure class="card" data-title="¿Qué Pasó Ayer?" data-img="./Imagenes/comedia/Qué pasó ayer.jpg" data-author="Todd Phillips" data-year="2009" data-price="12.99" data-video="https://drive.google.com/file/d/1a1HgDGEiEVdabu9lkD7ueNAH38ixMINr/preview">
+            <img src="./Imagenes/comedia/Qué pasó ayer.jpg" alt="¿Qué Pasó Ayer?">
+            <figcaption>¿Qué Pasó Ayer?</figcaption>
+          </figure>
+          <figure class="card" data-title="Shrek" data-img="./Imagenes/comedia/Shrek.jpeg" data-author="Andrew Adamson, Vicky Jenson" data-year="2001" data-price="11.99" data-video="https://drive.google.com/file/d/11Hl5peW9kOF2ObIe8UfxqeY9fvRKAPLY/preview">
+            <img src="./Imagenes/comedia/Shrek.jpeg" alt="Shrek">
+            <figcaption>Shrek</figcaption>
+          </figure>
+          <figure class="card" data-title="Supercool" data-img="./Imagenes/comedia/Supercool.jpeg" data-author="Greg Mottola" data-year="2007" data-price="10.99" data-video="https://drive.google.com/file/d/1lv_wwuiFUu8XzEL7yTbW6bU86y9quR4X/preview">
+            <img src="./Imagenes/comedia/Supercool.jpeg" alt="Supercool">
+            <figcaption>Supercool</figcaption>
+          </figure>
+          <!-- Tarjetas ocultas -->
+          <figure class="card hidden" data-title="Malditos Vecinos" data-img="./Imagenes/comedia/Malditos vecinos.jpeg" data-author="Nicholas Stoller" data-year="2014" data-price="13.99" data-video="https://drive.google.com/file/d/1iq2rDt2pIS_pB-8JIRpgQB4gZfTOLFWT/preview">
+            <img src="./Imagenes/comedia/Malditos vecinos.jpeg" alt="Malditos Vecinos">
+            <figcaption>Malditos Vecinos</figcaption>
+          </figure>
+          <figure class="card hidden" data-title="Como Perder a un Chico en 10 Días" data-img="./Imagenes/comedia/Como perder a un chico en 10 días.jpeg" data-author="Donald Petrie" data-year="2003" data-price="9.99" data-video="https://drive.google.com/file/d/1zwPw3uwDI7RlqFvtuy2rqtPMxLEfT9ld/preview">
+            <img src="./Imagenes/comedia/Como perder a un chico en 10 días.jpeg" alt="Como Perder a un Chico en 10 Días">
+            <figcaption>Como Perder a un Chico en 10 Días</figcaption>
+          </figure>
+          <figure class="card hidden" data-title="Los Cazafantasmas" data-img="./Imagenes/comedia/Los Cazafantasmas.jpeg" data-author="Ivan Reitman" data-year="1984" data-price="8.99" data-video="https://drive.google.com/file/d/1vq0yOBZlyh_V94W97RLHjLlCggvtebeL/preview">
+            <img src="./Imagenes/comedia/Los Cazafantasmas.jpeg" alt="Los Cazafantasmas">
+            <figcaption>Los Cazafantasmas</figcaption>
+          </figure>
+        </section>
+        <button class="show-more">Ver más</button>
+        <button class="go-back hidden">Volver</button>
+      </section>
+
+      <!-- SECCIÓN FICCIÓN -->
+      <section id="ficcion" class="genre-section" data-genre="ficcion">
+        <h2>Ficción</h2>
+        <section class="cards-container">
+          <figure class="card" data-title="Gigantes de Acero" data-img="./Imagenes/ficcion/Gigantes de Acero.jpeg" data-author="Shawn Levy" data-year="2011" data-price="14.99" data-video="https://drive.google.com/file/d/1sqggwlKs5VflLgRqFx8H7Afy2HdevGoo/preview">
+            <img src="./Imagenes/ficcion/Gigantes de Acero.jpeg" alt="Gigantes de Acero">
+            <figcaption>Gigantes de Acero</figcaption>
+          </figure>
+          <figure class="card" data-title="Los 4 Fantásticos" data-img="./Imagenes/ficcion/los 4 fantasticos.jpeg" data-author="Josh Trank" data-year="2015" data-price="13.99" data-video="https://drive.google.com/file/d/1uoG41EpB4pQHG4x_rgPpM-So7YtwXYZT/preview">
+            <img src="./Imagenes/ficcion/los 4 fantasticos.jpeg" alt="Los 4 Fantásticos">
+            <figcaption>Los 4 Fantásticos</figcaption>
+          </figure>
+          <figure class="card" data-title="Superman" data-img="./Imagenes/ficcion/Superman.jpeg" data-author="Zack Snyder" data-year="2013" data-price="15.99" data-video="https://drive.google.com/file/d/1AluiDjLfGrk4YKDwx3OZLkZiihHdw-KY/preview">
+            <img src="./Imagenes/ficcion/Superman.jpeg" alt="Superman">
+            <figcaption>Superman</figcaption>
+          </figure>
+          <!-- Tarjetas ocultas -->
+          <figure class="card hidden" data-title="Torque" data-img="./Imagenes/ficcion/Torque.jpeg" data-author="Joseph Kahn" data-year="2004" data-price="11.99" data-video="https://drive.google.com/file/d/1b0WdBhlXwKNGBMZekjoYuzg76Daw45q_/preview">
+            <img src="./Imagenes/ficcion/Torque.jpeg" alt="Torque">
+            <figcaption>Torque</figcaption>
+          </figure>
+          <figure class="card hidden" data-title="Transformers" data-img="./Imagenes/ficcion/Transformers.jpeg" data-author="Michael Bay" data-year="2007" data-price="16.99" data-video="https://drive.google.com/file/d/1eOdcmlfcoou_NiWLzQE7f5RKbQ3Sp-zh/preview">
+            <img src="./Imagenes/ficcion/Transformers.jpeg" alt="Transformers">
+            <figcaption>Transformers</figcaption>
+          </figure>
+          <figure class="card hidden" data-title="Yo Robot" data-img="./Imagenes/ficcion/Yo Robot.jpeg" data-author="Alex Proyas" data-year="2004" data-price="14.49" data-video="https://drive.google.com/file/d/1cZcDBy6hBmuHHp94kVsMzvvozAhywHiC/preview">
+            <img src="./Imagenes/ficcion/Yo Robot.jpeg" alt="Yo Robot">
+            <figcaption>Yo Robot</figcaption>
+          </figure>
+        </section>
+        <button class="show-more">Ver más</button>
+        <button class="go-back hidden">Volver</button>
+      </section>
+
+      <!-- SECCIÓN ACCIÓN -->
+      <section id="accion" class="genre-section" data-genre="accion">
+        <h2>Acción</h2>
+        <section class="cards-container">
+          <figure class="card" data-title="Acción Policial" data-img="./Imagenes/accion/Accion Policial.jpeg" data-author="Jean-François Richet" data-year="2023" data-price="12.99" data-video="https://drive.google.com/file/d/1F2-yQq1_Etp6JwL9hgsz0sJn9RUnfG1J/preview">
+            <img src="./Imagenes/accion/Accion Policial.jpeg" alt="Acción Policial">
+            <figcaption>Acción Policial</figcaption>
+          </figure>
+          <figure class="card" data-title="El Exterminador" data-img="./Imagenes/accion/El Exterminador.jpg" data-author="David Ayer" data-year="2023" data-price="14.99" data-video="https://drive.google.com/file/d/10gzRMeD0FUfnK_sQJF0ZHLyc_wAa6iMc/preview">
+            <img src="./Imagenes/accion/El Exterminador.jpg" alt="El Exterminador">
+            <figcaption>El Exterminador</figcaption>
+          </figure>
+          <figure class="card" data-title="El Francotirador" data-img="./Imagenes/accion/El Francotirador.jpeg" data-author="Clint Eastwood" data-year="2014" data-price="13.49" data-video="https://drive.google.com/file/d/1mmt6TV-yKZ17rOSE5k9yl-J6Q9ibH3va/preview">
+            <img src="./Imagenes/accion/El Francotirador.jpeg" alt="El Francotirador">
+            <figcaption>El Francotirador</figcaption>
+          </figure>
+          <!-- Tarjetas ocultas -->
+          <figure class="card hidden" data-title="Misión de Rescate" data-img="./Imagenes/accion/Misión de Rescate.jpeg" data-author="Sam Hargrave" data-year="2020" data-price="11.99" data-video="https://drive.google.com/file/d/1wXld_D6QAnCG8U081f3lIVFRengJ1iG4/preview">
+            <img src="./Imagenes/accion/Misión de Rescate.jpeg" alt="Misión de Rescate">
+            <figcaption>Misión de Rescate</figcaption>
+          </figure>
+          <figure class="card hidden" data-title="Misión Imposible 8 - Sentencia Final" data-img="./Imagenes/accion/Misión Imposible 8 - Sentencia Final.jpeg" data-author="Christopher McQuarrie" data-year="2025" data-price="16.99" data-video="https://drive.google.com/file/d/1iuh27iBr3ZF0ZRlruidaNhMFcW9jtLu9/preview">
+            <img src="./Imagenes/accion/Misión Imposible 8 - Sentencia Final.jpeg" alt="Misión Imposible 8">
+            <figcaption>Misión Imposible 8</figcaption>
+          </figure>
+          <figure class="card hidden" data-title="Venganza Conexión Estambul" data-img="./Imagenes/accion/Venganza Conexión Estambul.jpeg" data-author="Daniel Zirilli" data-year="2023" data-price="12.49" data-video="https://drive.google.com/file/d/1DgR2-vlh0IBZPmpLNbtmcJXvxIRS24_x/preview">
+            <img src="./Imagenes/accion/Venganza Conexión Estambul.jpeg" alt="Venganza Conexión Estambul">
+            <figcaption>Venganza Conexión Estambul</figcaption>
+          </figure>
+        </section>
+        <button class="show-more">Ver más</button>
+        <button class="go-back hidden">Volver</button>
+      </section>
+
+      <!-- SECCIÓN TERROR -->
+      <section id="terror" class="genre-section" data-genre="terror">
+        <h2>Terror</h2>
+        <section class="cards-container">
+          <figure class="card" data-title="Annabelle" data-img="./Imagenes/terror/Annabelle.jpeg" data-author="John R. Leonetti" data-year="2014" data-price="13.99" data-video="https://drive.google.com/file/d/1D4CftFwpe8eoBmSop3xJGThyJrv-EyFG/preview">
+            <img src="./Imagenes/terror/Annabelle.jpeg" alt="Annabelle">
+            <figcaption>Annabelle</figcaption>
+          </figure>
+          <figure class="card" data-title="It" data-img="./Imagenes/terror/It.jpeg" data-author="Andy Muschietti" data-year="2017" data-price="14.99" data-video="https://drive.google.com/file/d/1ribZZvLh9hNZhg-o39XuWv0BLkNoqt2D/preview">
+            <img src="./Imagenes/terror/It.jpeg" alt="It">
+            <figcaption>It</figcaption>
+          </figure>
+          <figure class="card" data-title="Juega Conmigo" data-img="./Imagenes/terror/Juega Conmigo.jpeg" data-author="Silvina Schnicer" data-year="2023" data-price="12.99" data-video="https://drive.google.com/file/d/10zCSJzPtwe-Mof6UsEmdS7B4E-kRve20/preview">
+            <img src="./Imagenes/terror/Juega Conmigo.jpeg" alt="Juega Conmigo">
+            <figcaption>Juega Conmigo</figcaption>
+          </figure>
+          <!-- Tarjetas ocultas -->
+          <figure class="card hidden" data-title="La Maldición de Chucky" data-img="./Imagenes/terror/La Maldicion de Chucky.jpeg" data-author="Don Mancini" data-year="2013" data-price="11.99" data-video="https://drive.google.com/file/d/1BJJY0mkz8Q0cyR8lIyg5pM2dPS-1Z_LP/preview">
+            <img src="./Imagenes/terror/La Maldicion de Chucky.jpeg" alt="La Maldición de Chucky">
+            <figcaption>La Maldición de Chucky</figcaption>
+          </figure>
+          <figure class="card hidden" data-title="Pesadilla en el Infierno" data-img="./Imagenes/terror/Pesadilla en el Infierno.jpeg" data-author="Eli Roth" data-year="2023" data-price="13.49" data-video="https://drive.google.com/file/d/1c3C4DwvMcLN2IRauFvMjl3f3VZUtTitd/preview">
+            <img src="./Imagenes/terror/Pesadilla en el Infierno.jpeg" alt="Pesadilla en el Infierno">
+            <figcaption>Pesadilla en el Infierno</figcaption>
+          </figure>
+          <figure class="card hidden" data-title="Freddy Krueger" data-img="./Imagenes/terror/Freddy Krueguer.jpeg" data-author="Wes Craven" data-year="1984" data-price="15.99" data-video="https://drive.google.com/file/d/1QcLCYJy2H9r5lPUZP57zRbkbr1GTIUKM/preview">
+            <img src="./Imagenes/terror/Freddy Krueguer.jpeg" alt="Freddy Krueger">
+            <figcaption>Freddy Krueger</figcaption>
+          </figure>
+        </section>
+        <button class="show-more">Ver más</button>
+        <button class="go-back hidden">Volver</button>
+      </section>
+    </div>
+
+    <!-- MODAL UNIFICADO PARA TODO EL CONTENIDO -->
+    <dialog id="modal" class="modal">
+      <button id="closeModal" class="close-btn">&times;</button>
+      <section class="modal-content">
+        <img id="modalImg" src="" alt="Portada" class="modal-img">
+        <section class="modal-info">
+          <h2 id="modalTitle"></h2>
+          <p><strong>Autor/Director:</strong> <span id="modalAuthor"></span></p>
+          <p><strong>Año:</strong> <span id="modalYear"></span></p>
+          <p><strong>Precio:</strong> $<span id="modalPrice"></span></p>
+          <section class="modal-buttons">
+            <button id="addCart">Añadir al Carrito</button>
+            <button id="buyNow">Comprar Ahora</button>
+          </section>
+        </section>
+        <iframe id="modalVideo" width="100%" height="300" frameborder="0" allowfullscreen></iframe>
+      </section>
+    </dialog>
+  </main>
+
+  <!-- FOOTER MEJORADO -->
+  <footer class="footer">
+    <div class="footer-content">
+      <h2 class="footer-title">🎬 Pantalla Misteriosa</h2>
+      <p class="footer-text">Tu portal de películas, misterios y emociones.</p>
+      
+      <!-- Información del creador -->
+      <div class="creator-info">
+        <h3>Acerca del Creador</h3>
+        <p>Desarrollado por <strong>Wilmar López</strong>, apasionado por la programación y el mundo del cine. 🚀</p>
+        <p>📱 WhatsApp: <a href="https://wa.me/573223765805" target="_blank">+57 322 376 5805</a></p>
+        <p>✉️ Correo: <a href="mailto:lopezwilmar3036@gmail.com">lopezwilmar3036@gmail.com</a></p>
+      </div>
+
+      <p class="footer-copy">© 2025 MisterioEnPantalla — Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./carrito-system.js"></script>
+  <script type="module">
+    import { supabase } from './supabase-config.js'
+    console.log('✅ Conectado a Supabase')
+  </script>
+  <script type="module" src="./auth-system.js"></script>
+  <script src="./ScreenMystery.js"></script>
+  <script src="Catalogo.js"></script>
+  <script type="module" src="./wilcash-system.js"></script>
+  
+  <!-- SISTEMA UNIFICADO COMPLETO PARA SERIES Y ANIMES - TODO CORREGIDO -->
+  <script>
+    // ==============================
+    // SISTEMA UNIFICADO DE NOTIFICACIONES - COMPLETAMENTE CORREGIDO
+    // ==============================
+    class NotificationSystem {
+        constructor() {
+            this.container = null;
+            this.init();
+        }
+
+        init() {
+            this.createContainer();
+            this.injectStyles();
+            console.log('🔔 Sistema de notificaciones inicializado - CORREGIDO');
+        }
+
+        createContainer() {
+            // Eliminar contenedor existente si hay
+            const existingContainer = document.querySelector('.notifications-container');
+            if (existingContainer) {
+                existingContainer.remove();
+            }
+
+            this.container = document.createElement('div');
+            this.container.className = 'notifications-container';
+            this.container.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                z-index: 10002;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                pointer-events: none;
+            `;
+            document.body.appendChild(this.container);
+        }
+
+        injectStyles() {
+            const style = document.createElement('style');
+            style.textContent = `
+                .notifications-container {
+                    position: fixed;
+                    top: 100px;
+                    right: 20px;
+                    z-index: 10002;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 10px;
+                    pointer-events: none;
+                }
+
+                .notification {
+                    background: #00b894;
+                    color: white;
+                    padding: 15px 20px;
+                    border-radius: 10px;
+                    font-family: 'Poppins', sans-serif;
+                    font-weight: 600;
+                    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+                    border: 2px solid #00a085;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    max-width: 350px;
+                    pointer-events: auto;
+                    animation: notificationSlideIn 0.3s ease;
+                }
+
+                .notification.error {
+                    background: #e63946;
+                    border-color: #c1121f;
+                }
+
+                .notification.warning {
+                    background: #f39c12;
+                    border-color: #e67e22;
+                }
+
+                .notification.info {
+                    background: #007bff;
+                    border-color: #0056b3;
+                }
+
+                .notification-icon {
+                    font-size: 1.2rem;
+                    flex-shrink: 0;
+                }
+
+                .notification-content {
+                    flex: 1;
+                }
+
+                .notification-close {
+                    background: rgba(255, 255, 255, 0.2);
+                    border: none;
+                    color: white;
+                    width: 25px;
+                    height: 25px;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    font-size: 16px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    transition: background 0.3s;
+                    flex-shrink: 0;
+                }
+
+                .notification-close:hover {
+                    background: rgba(255, 255, 255, 0.3);
+                }
+
+                @keyframes notificationSlideIn {
+                    from {
+                        transform: translateX(400px) scale(0.8);
+                        opacity: 0;
+                    }
+                    to {
+                        transform: translateX(0) scale(1);
+                        opacity: 1;
+                    }
+                }
+
+                @keyframes notificationSlideOut {
+                    from {
+                        transform: translateX(0) scale(1);
+                        opacity: 1;
+                    }
+                    to {
+                        transform: translateX(400px) scale(0.8);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        show(message, type = 'success', duration = 3000) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            
+            const icon = this.getIcon(type);
+            
+            notification.innerHTML = `
+                <span class="notification-icon">${icon}</span>
+                <span class="notification-content">${message}</span>
+                <button class="notification-close" title="Cerrar">&times;</button>
+            `;
+
+            const closeBtn = notification.querySelector('.notification-close');
+            closeBtn.addEventListener('click', () => {
+                this.close(notification);
+            });
+
+            this.container.appendChild(notification);
+
+            // Auto-cerrar después del tiempo especificado
+            if (duration > 0) {
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        this.close(notification);
+                    }
+                }, duration);
+            }
+
+            return notification;
+        }
+
+        close(notification) {
+            if (notification && notification.parentNode) {
+                notification.style.animation = 'notificationSlideOut 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }
+        }
+
+        getIcon(type) {
+            const icons = {
+                'success': '✅',
+                'error': '❌',
+                'warning': '⚠️',
+                'info': 'ℹ️'
+            };
+            return icons[type] || '📢';
+        }
+
+        // Métodos rápidos para tipos comunes
+        success(message, duration = 2000) {
+            return this.show(message, 'success', duration);
+        }
+
+        error(message, duration = 4000) {
+            return this.show(message, 'error', duration);
+        }
+
+        warning(message, duration = 3000) {
+            return this.show(message, 'warning', duration);
+        }
+
+        info(message, duration = 3000) {
+            return this.show(message, 'info', duration);
+        }
+    }
+
+    // Inicializar sistema global de notificaciones
+    const notificationSystem = new NotificationSystem();
+
+    // SISTEMA DE CONTENIDO DINÁMICO COMPLETO CON PROTECCIÓN DE SESIÓN - CORREGIDO
+    class ContenidoDinamicoManager {
+      constructor() {
+        this.tipoActual = 'peliculas';
+        this.inicializar();
+      }
+
+      inicializar() {
+        this.configurarNavegacion();
+        this.cargarContenidoInicial();
+        console.log('🔄 Sistema de contenido dinámico inicializado');
+      }
+
+      configurarNavegacion() {
+        const navLinks = document.querySelectorAll('.nav-tipo-contenido');
+        
+        navLinks.forEach(link => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const tipo = link.dataset.tipo;
+            this.cambiarContenido(tipo);
+          });
+        });
+      }
+
+      cambiarContenido(tipo) {
+        if (this.tipoActual === tipo) return;
+
+        // Actualizar navegación
+        document.querySelectorAll('.nav-tipo-contenido').forEach(link => {
+          link.classList.remove('active');
+        });
+        document.querySelector(`[data-tipo="${tipo}"]`).classList.add('active');
+
+        // Actualizar clase del body para CSS
+        document.body.classList.remove('tipo-peliculas', 'tipo-series', 'tipo-animes');
+        document.body.classList.add(`tipo-${tipo}`);
+
+        this.tipoActual = tipo;
+        this.cargarContenido(tipo);
+      }
+
+      cargarContenidoInicial() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const tipoParam = urlParams.get('tipo');
+        
+        if (tipoParam && ['peliculas', 'series', 'animes'].includes(tipoParam)) {
+          this.cambiarContenido(tipoParam);
+        } else {
+          // Por defecto mostrar películas
+          this.mostrarPeliculas();
+        }
+      }
+
+      cargarContenido(tipo) {
+        const contenidoDinamico = document.getElementById('contenidoDinamico');
+        const contenidoPeliculas = document.getElementById('contenidoPeliculas');
+        const miniMenu = document.getElementById('menuLateralLista');
+
+        // Limpiar contenido dinámico y menú
+        contenidoDinamico.innerHTML = '';
+        miniMenu.innerHTML = '';
+
+        switch(tipo) {
+          case 'peliculas':
+            this.mostrarPeliculas();
+            break;
+          case 'series':
+            this.mostrarSeries(contenidoDinamico, miniMenu);
+            break;
+          case 'animes':
+            this.mostrarAnimes(contenidoDinamico);
+            break;
+        }
+
+        // Actualizar URL sin recargar
+        window.history.replaceState({}, '', `?tipo=${tipo}`);
+      }
+
+      mostrarPeliculas() {
+        const contenidoPeliculas = document.getElementById('contenidoPeliculas');
+        const contenidoDinamico = document.getElementById('contenidoDinamico');
+        
+        // MOSTRAR películas y OCULTAR contenido dinámico
+        contenidoPeliculas.style.display = 'block';
+        contenidoDinamico.style.display = 'none';
+
+        // Configurar menú lateral para películas
+        this.configurarMenuPeliculas();
+        
+        // Inicializar botones "Ver más" para películas
+        this.inicializarBotonesVerMas();
+        this.inicializarEventosTarjetas();
+      }
+
+      configurarMenuPeliculas() {
+        const menu = document.getElementById('menuLateralLista');
+        menu.innerHTML = '';
+
+        const generosPeliculas = [
+          { id: 'romance', nombre: 'Romance' },
+          { id: 'comedia', nombre: 'Comedia' },
+          { id: 'ficcion', nombre: 'Ficción' },
+          { id: 'accion', nombre: 'Acción' },
+          { id: 'terror', nombre: 'Terror' }
+        ];
+
+        generosPeliculas.forEach(genero => {
+          const li = document.createElement('li');
+          li.innerHTML = `<a href="#${genero.id}">${genero.nombre}</a>`;
+          menu.appendChild(li);
+        });
+      }
+
+      mostrarSeries(contenedor, menu) {
+        const contenidoPeliculas = document.getElementById('contenidoPeliculas');
+        
+        // OCULTAR películas y MOSTRAR series
+        contenidoPeliculas.style.display = 'none';
+        contenedor.style.display = 'block';
+
+        // Cargar series completas
+        this.cargarSeriesCompletas(contenedor, menu);
+      }
+
+      mostrarAnimes(contenedor) {
+        const contenidoPeliculas = document.getElementById('contenidoPeliculas');
+        
+        // OCULTAR películas y MOSTRAR animes
+        contenidoPeliculas.style.display = 'none';
+        contenedor.style.display = 'block';
+
+        // Cargar animes completos
+        this.cargarAnimesCompletos(contenedor);
+      }
+
+      cargarSeriesCompletas(contenedor, menu) {
+        const seriesData = {
+          'drama': [
+            { title: 'Los Soprano', img: './Series/Drama/Los Soprano.jpg', author: 'David Chase', year: '1999', price: '14.99', video: 'https://drive.google.com/file/d/1VD4e4EMxSq8Vyrn--enJpchBmmRzCeCA/preview' },
+            { title: 'Peaky Blinders', img: './Series/Drama/Peaky Blinders.jpg', author: 'Steven Knight', year: '2013', price: '15.99', video: 'https://drive.google.com/file/d/1W0xm_dqYk3DmrdMlrYMWgEaZJDGt_A_v/preview' },
+            { title: 'Vikingos', img: './Series/Drama/Vikingos.jpg', author: 'Michael Hirst', year: '2013', price: '14.99', video: 'https://drive.google.com/file/d/1pgF3ueDPY0NpwqYnEr408i-BDkyEHASO/preview' },
+            { title: 'Euforia', img: './Series/Drama/Euforia.jpg', author: 'Sam Levinson', year: '2019', price: '13.99', video: 'https://drive.google.com/file/d/1HaCBW7Y1mL8GVMaUtAnYWRPcZ8wy1Pzn/preview' },
+            { title: 'Sucesión', img: './Series/Drama/Sucesion.jpg', author: 'Jesse Armstrong', year: '2018', price: '15.49', video: 'https://drive.google.com/file/d/1ZOeLtQ1Gm_Vw8Mq6sECLKUfRQeSIzIuq/preview' },
+            { title: 'Juego de Tronos', img: './Series/Drama/Juego de Tronos.jpg', author: 'David Benioff y D.B. Weiss', year: '2011', price: '16.99', video: 'https://drive.google.com/file/d/1tiwwnoLr9G_InKSZJjVDqsjpndUjk-Rx/preview' }
+          ],
+          'suspenso': [
+            { title: 'Oscuro', img: './Series/Suspenso/Oscuro.jpg', author: 'Baran bo Odar y Jantje Friese', year: '2017', price: '14.99', video: 'https://drive.google.com/file/d/1YxlN8dDt8y_h8BBjiEShXDRAHPMvHG82/preview' },
+            { title: 'La Casa de Papel', img: './Series/Suspenso/La Casa de Papel.jpg', author: 'Álex Pina', year: '2017', price: '15.99', video: 'https://drive.google.com/file/d/174Y7ncB-cTnxr1JlakKm0sTkoS9OXGMp/preview' },
+            { title: 'Tú', img: './Series/Suspenso/Tu.jpg', author: 'Greg Berlanti y Sera Gamble', year: '2018', price: '13.99', video: 'https://drive.google.com/file/d/18fe0KD69ovYDYKRduCsvhi8jJSQnDElN/preview' },
+            { title: 'Dexter', img: './Series/Suspenso/Dexter.jpg', author: 'James Manos Jr.', year: '2006', price: '12.99', video: 'https://drive.google.com/file/d/1decR6CYFPaCF_SeSYDJRJWuanRGHgHdg/preview' },
+            { title: 'Detective Verdadero', img: './Series/Suspenso/Detective Verdadero.jpg', author: 'Nic Pizzolatto', year: '2014', price: '14.49', video: 'https://drive.google.com/file/d/1_sZvfwn59tIXaGtPUkYuEOWP_XNHvxjN/preview' },
+            { title: 'El Inocente', img: './Series/Suspenso/El Inocente.jpg', author: 'Oriol Paulo', year: '2021', price: '13.99', video: 'https://drive.google.com/file/d/1Bn9c92Ev8srd-F3EWtG6EVF6eD1F8su3/preview' }
+          ],
+          'terror': [
+            { title: 'Marianne', img: './Series/Terror/Marianne.png', author: 'Samuel Bodin', year: '2019', price: '13.99', video: 'https://drive.google.com/file/d/1YqpOZwNhInofX410wtXHgPh5WCBjtxVZ/preview' },
+            { title: 'Historias de Horror Americanas', img: './Series/Terror/Historias de Horror Americanas.jpg', author: 'Ryan Murphy y Brad Falchuk', year: '2011', price: '14.99', video: 'https://drive.google.com/file/d/1hZSDVlPwaXsx7UtEk2gtjYdpLmShbCv5/preview' },
+            { title: 'Los Muertos Vivientes', img: './Series/Terror/Los Muertos Vivientes.jpg', author: 'Frank Darabont', year: '2010', price: '15.99', video: 'https://drive.google.com/file/d/1G2JmC99A22I7yYevf-ZKsFR9y25p3623/preview' },
+            { title: 'Cosas Extrañas', img: './Series/Terror/Cosas Extrañas.jpg', author: 'Los Hermanos Duffer', year: '2016', price: '16.49', video: 'https://drive.google.com/file/d/1EuB7H92c6tV-9eKdB4dKcLouPzjtKZVV/preview' },
+            { title: 'El Gabinete de Curiosidades de Guillermo del Toro', img: './Series/Terror/El Gabinete de Curiosidades de Guillermo del Toro.jpg', author: 'Guillermo del Toro', year: '2022', price: '14.99', video: 'https://drive.google.com/file/d/1AorsCJIXQSPjesWO08K-k2WIcHxO0LZT/preview' },
+            { title: 'Archivo 81', img: './Series/Terror/Archivo 81.jpg', author: 'Rebecca Sonnenshine', year: '2022', price: '13.49', video: 'https://drive.google.com/file/d/1BJFWcZAY5cpAAdAPbPEdOkoO9PjReF2I/preview' }
+          ],
+          'romance': [
+            { title: 'Los Bridgerton', img: './Series/Romance/Los Bridgerton.jpg', author: 'Chris Van Dusen', year: '2020', price: '14.99', video: 'https://drive.google.com/file/d/15tj52fhSn64F09snZPKQ6BnoQIO7akes/preview' },
+            { title: 'Emily en París', img: './Series/Romance/Emily en París.jpg', author: 'Darren Star', year: '2020', price: '13.99', video: 'https://drive.google.com/file/d/1PNqmulTuX6Sjezk8816R0O3Aj8m_9bDY/preview' },
+            { title: 'Personas Normales', img: './Series/Romance/Personas Normales.jpg', author: 'Lenny Abrahamson y Hettie Macdonald', year: '2020', price: '12.99', video: 'https://drive.google.com/file/d/1p6FcW_y4KkqGD-8VVvdRV7tKFEEbUULK/preview' },
+            { title: 'Gambito de Dama', img: './Series/Romance/Gambito de Dama.jpg', author: 'Scott Frank y Allan Scott', year: '2020', price: '14.49', video: 'https://drive.google.com/file/d/1RVjqruC3aG4cNQvwwGD__FnsGr6eLIp2/preview' },
+            { title: 'Rompecorazones', img: './Series/Romance/Rompecorazones.jpg', author: 'Alice Oseman', year: '2022', price: '13.99', video: 'https://drive.google.com/file/d/1b0ORnBuAwW6E6SpQqAgrg9lCUMfjHBzN/preview' },
+            { title: 'Anatomía de Grey', img: './Series/Romance/Anatomía de Grey.webp', author: 'Shonda Rhimes', year: '2005', price: '15.99', video: 'https://drive.google.com/file/d/1auVNIncywn3wjEGV97NTWdPCPD8y1z6w/preview' }
+          ],
+          'ciencia-ficcion': [
+            { title: 'Espejo Negro', img: './Series/Ciencia Ficción/Espejo Negro.jpg', author: 'Charlie Brooker', year: '2011', price: '14.99', video: 'https://drive.google.com/file/d/12YgVoUd4m06noZLoHwvkDSh15lyyGbXm/preview' },
+            { title: 'El Mandaloriano', img: './Series/Ciencia Ficción/El Mandaloriano.jpg', author: 'Jon Favreau', year: '2019', price: '15.99', video: 'https://drive.google.com/file/d/1Zng7CHcHnJ8lES8hyhpxMxxdwL4O7RzK/preview' },
+            { title: 'Viaje a las Estrellas: Descubrimiento', img: './Series/Ciencia Ficción/Viaje a las Estrellas Descubrimiento.webp', author: 'Bryan Fuller y Alex Kurtzman', year: '2017', price: '14.49', video: 'https://drive.google.com/file/d/1HwHaRLeJCC9cHLwvsrFX3Cj32BeFJvIh/preview' },
+            { title: 'Doctor Who', img: './Series/Ciencia Ficción/Doctor Who.webp', author: 'Russell T Davies', year: '2005', price: '13.99', video: 'https://drive.google.com/file/d/1lVWgKwovuyikyIvlGzv9tDhdzgQitxr6/preview' },
+            { title: 'Separación', img: './Series/Ciencia Ficción/Separacion.jpg', author: 'Dan Erickson', year: '2022', price: '14.99', video: 'https://drive.google.com/file/d/1OCnKGnAiRFe6pV2GGN2i_SaumRpmbh7M/preview' },
+            { title: 'Consecuencias', img: './Series/Ciencia Ficción/Consecuencias.avif', author: 'Graham Wagner y Geneva Robertson-Dworet', year: '2024', price: '15.49', video: 'https://drive.google.com/file/d/1fv7hoY3KN5A3c6d9tum1MG4zuOtA4qQ_/preview' }
+          ]
+        };
+
+        let htmlSeries = '';
+
+        for (const [genero, series] of Object.entries(seriesData)) {
+          // Mostrar 3 tarjetas inicialmente, ocultar las demás
+          const seriesVisibles = series.slice(0, 3);
+          const seriesOcultas = series.slice(3);
+
+          htmlSeries += `
+            <section id="${genero}" class="genre-section" data-genre="${genero}">
+              <h2>${this.capitalizeFirstLetter(genero.replace('-', ' '))}</h2>
+              <section class="cards-container">
+                ${seriesVisibles.map(serie => this.crearTarjeta(serie)).join('')}
+                ${seriesOcultas.map(serie => this.crearTarjeta(serie, true)).join('')}
+              </section>
+              ${seriesOcultas.length > 0 ? `
+                <button class="show-more">Ver más</button>
+                <button class="go-back hidden">Volver</button>
+              ` : ''}
+            </section>
+          `;
+        }
+
+        contenedor.innerHTML = htmlSeries;
+
+        // Configurar menú lateral para series
+        this.configurarMenuSeries(menu);
+        
+        // Inicializar botones "Ver más" para series
+        this.inicializarBotonesVerMas();
+        this.inicializarEventosTarjetas();
+      }
+
+      cargarAnimesCompletos(contenedor) {
+        const animes = [
+          { title: 'Fullmetal Alchemist Brotherhood', img: './Anime/Fullmetal Alchemist Brotherhood.jpg', author: 'Hiromu Arakawa', year: '2009', price: '14.99', video: 'https://drive.google.com/file/d/1zsXctRwZGayr7pZg5COZHQs9hX3SShkK/preview' },
+          { title: 'Ataque a los Titanes (Shingeki no Kyojin)', img: './Anime/Ataque a los Titanes.jpg', author: 'Hajime Isayama', year: '2013', price: '15.99', video: 'https://drive.google.com/file/d/18vRGmwR_-jYVdI-PQSoliV2gSvd5pQw0/preview' },
+          { title: 'Death Note', img: './Anime/Death Note.jpg', author: 'Tsugumi Ohba', year: '2006', price: '12.99', video: 'https://drive.google.com/file/d/1z_czPg_Pe5Mb8CjWiB8osS1IT8oDSvQy/preview' },
+          { title: 'Cowboy Bebop', img: './Anime/Cowboy Bebop.jpg', author: 'Hajime Yatate', year: '2006', price: '13.99', video: 'https://drive.google.com/file/d/1lTJzMuhnh5MgK-HFu2yG6M8vJSdgibXv/preview' },
+          { title: 'Steins;Gate', img: './Anime/Steins;Gate.jpg', author: 'Nic Pizzolatto', year: '1998', price: '14.49', video: 'https://drive.google.com/file/d/1N6Qfp0N1x_gQ3V950z9QPQgX0a-nkFMN/preview' },
+          { title: 'One Piece', img: './Anime/One Piece.jpg', author: 'Eiichirō Oda', year: '1999', price: '16.99', video: 'https://drive.google.com/file/d/1p6il2tDTVods9d_a8uVjqwOPn_KNnY0D/preview' },
+          { title: 'Code Geass', img: './Anime/Code Geass Lelouch of the Rebellion.jpg', author: 'Ichirō Ōkouchi', year: '2006', price: '13.99', video: 'https://drive.google.com/file/d/11SC3Nkw4vbKj2aQaJP_viQeWZeh_Sdp6/preview' },
+          { title: 'Hunter x Hunter', img: './Anime/Hunter x Hunter.jpg', author: 'Yoshihiro Togashi', year: '2011', price: '15.49', video: 'https://drive.google.com/file/d/1F0Geq356941BHYSpZuhTQ3Xa-20xoZzy/preview' },
+          { title: 'Neon Genesis Evangelion', img: './Anime/Neon Genesis Evangelion.jpg', author: 'Hideaki Anno', year: '1995', price: '14.99', video: 'https://drive.google.com/file/d/1AGyC9e1I6x3dFb0yHO76pM_bYCElnR_a/preview' },
+          { title: 'Dragon Ball Z', img: './Anime/Dragon Ball Z.jpg', author: 'Akira Toriyama', year: '1989', price: '13.99', video: 'https://drive.google.com/file/d/1DM9OB_aHtkU0QCXgb3hEO2lLaM8ncIxv/preview' },
+          { title: 'Monster', img: './Anime/Monster.jpg', author: 'Naoki Urasawa', year: '2004', price: '14.99', video: 'https://drive.google.com/file/d/1oZGmOzLP4E9mRPyiAJTDaB2z6PBOWTdJ/preview' },
+          { title: 'Haikyu Los Ases del Vóley', img: './Anime/Haikyu Los Ases del Voley.jpg', author: 'Haruichi Furudate', year: '2014', price: '13.49', video: 'https://drive.google.com/file/d/1bNG0yA4uF_GZFQOi8TsP6wm3JYutGnPA/preview' },
+          { title: 'Demon Slayer: Kimetsu no Yaiba', img: './Anime/Demon Slayer Kimetsu no Yaiba.jpg', author: 'Koyoharu Gotōge', year: '2019', price: '15.99', video: 'https://drive.google.com/file/d/11POtSLucmpxbys2myy_OkAALjOdbpUnc/preview' },
+          { title: 'Jujutsu Kaisen', img: './Anime/Jujutsu Kaisen.jpg', author: 'Gege Akutami', year: '2020', price: '14.99', video: 'https://drive.google.com/file/d/1l0n6e9A_SZlvV4b3dviE8NiDl1zAn9_d/preview' },
+          { title: 'Spy x Family', img: './Anime/Spy x Family.jpg', author: 'Tatsuya Endō', year: '2022', price: '13.99', video: 'https://drive.google.com/file/d/1-oDSBR8StjIBkB9OQ5qNhGPb1gnixgtt/preview' }
+        ];
+
+        // Mostrar 9 tarjetas inicialmente, ocultar las demás
+        const animesVisibles = animes.slice(0, 9);
+        const animesOcultos = animes.slice(9);
+
+        contenedor.innerHTML = `
+          <section class="animes-section">
+            <h2>Animes</h2>
+            <section class="cards-container" id="animesContainer">
+              ${animesVisibles.map(anime => this.crearTarjeta(anime)).join('')}
+              ${animesOcultos.map(anime => this.crearTarjeta(anime, true)).join('')}
+            </section>
+            ${animesOcultos.length > 0 ? `
+              <button class="show-more" id="btnVerMasAnimes">Ver más</button>
+              <button class="go-back hidden" id="btnVolverAnimes">Volver</button>
+            ` : ''}
+          </section>
+        `;
+
+        // Configurar botones "Ver más" para animes
+        if (animesOcultos.length > 0) {
+          this.configurarBotonesAnimes(animesOcultos);
+        }
+
+        this.inicializarEventosTarjetas();
+      }
+
+      crearTarjeta(item, oculta = false) {
+        return `
+          <figure class="card ${oculta ? 'hidden' : ''}" 
+                  data-title="${item.title}" 
+                  data-img="${item.img}" 
+                  data-author="${item.author}" 
+                  data-year="${item.year}" 
+                  data-price="${item.price}" 
+                  data-video="${item.video}"
+                  data-tipo="${this.tipoActual}">
+            <img src="${item.img}" alt="${item.title}" onerror="this.src='./Imagenes/cuadro.jpeg'">
+            <figcaption>${item.title}</figcaption>
+          </figure>
+        `;
+      }
+
+      configurarMenuSeries(menu) {
+        const generosSeries = [
+          { id: 'drama', nombre: 'Drama' },
+          { id: 'suspenso', nombre: 'Suspenso' },
+          { id: 'terror', nombre: 'Terror' },
+          { id: 'romance', nombre: 'Romance' },
+          { id: 'ciencia-ficcion', nombre: 'Ciencia Ficción' }
+        ];
+
+        generosSeries.forEach(genero => {
+          const li = document.createElement('li');
+          li.innerHTML = `<a href="#${genero.id}">${genero.nombre}</a>`;
+          menu.appendChild(li);
+        });
+      }
+
+      configurarBotonesAnimes(animesOcultos) {
+        const btnVerMas = document.getElementById('btnVerMasAnimes');
+        const btnVolver = document.getElementById('btnVolverAnimes');
+        const container = document.getElementById('animesContainer');
+        const animesSection = container.closest('.animes-section');
+
+        if (btnVerMas && btnVolver) {
+          btnVerMas.addEventListener('click', () => {
+            const hiddenCards = container.querySelectorAll('.card.hidden');
+            hiddenCards.forEach(card => card.classList.remove('hidden'));
+            btnVerMas.classList.add('hidden');
+            btnVolver.classList.remove('hidden');
+            
+            // Ocultar otras secciones si existen
+            this.ocultarOtrasSecciones(animesSection);
+          });
+
+          btnVolver.addEventListener('click', () => {
+            const cards = container.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+              if (index >= 9) card.classList.add('hidden');
+            });
+            btnVerMas.classList.remove('hidden');
+            btnVolver.classList.add('hidden');
+            
+            // Mostrar todas las secciones
+            this.mostrarTodasLasSecciones();
+          });
+        }
+      }
+
+      // MÉTODO CORREGIDO: Inicializar botones "Ver más" y "Volver"
+      inicializarBotonesVerMas() {
+        const showMoreBtns = document.querySelectorAll('.show-more');
+        const goBackBtns = document.querySelectorAll('.go-back');
+
+        showMoreBtns.forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const section = btn.closest('.genre-section');
+            const hiddenCards = section.querySelectorAll('.card.hidden');
+            hiddenCards.forEach(card => card.classList.remove('hidden'));
+            btn.classList.add('hidden');
+            const goBackBtn = section.querySelector('.go-back');
+            goBackBtn.classList.remove('hidden');
+            
+            // CORRECCIÓN: Ocultar solo las demás secciones del mismo tipo de contenido
+            this.ocultarOtrasSecciones(section);
+          });
+        });
+
+        goBackBtns.forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const section = btn.closest('.genre-section');
+            const cards = section.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+              if (index >= 3) card.classList.add('hidden');
+            });
+            const showMoreBtn = section.querySelector('.show-more');
+            const goBackBtn = section.querySelector('.go-back');
+            if (showMoreBtn) showMoreBtn.classList.remove('hidden');
+            if (goBackBtn) goBackBtn.classList.add('hidden');
+            
+            // CORRECCIÓN: Mostrar todas las secciones del mismo tipo de contenido
+            this.mostrarTodasLasSecciones();
+          });
+        });
+      }
+
+      // NUEVO MÉTODO: Ocultar otras secciones del mismo contenedor
+      ocultarOtrasSecciones(seccionActual) {
+        const contenedor = seccionActual.closest('#contenidoDinamico, #contenidoPeliculas');
+        if (!contenedor) return;
+        
+        const todasLasSecciones = contenedor.querySelectorAll('.genre-section, .animes-section');
+        todasLasSecciones.forEach(seccion => {
+          if (seccion !== seccionActual) {
+            seccion.style.display = 'none';
+          }
+        });
+        
+        console.log('🔍 Mostrando solo:', seccionActual.id || seccionActual.className);
+      }
+
+      // NUEVO MÉTODO: Mostrar todas las secciones del mismo contenedor
+      mostrarTodasLasSecciones() {
+        // Mostrar todas las secciones en contenido dinámico (series/animes)
+        const seccionesDinamicas = document.querySelectorAll('#contenidoDinamico .genre-section, #contenidoDinamico .animes-section');
+        seccionesDinamicas.forEach(seccion => {
+          seccion.style.display = 'block';
+        });
+        
+        // Mostrar todas las secciones en películas
+        const seccionesPeliculas = document.querySelectorAll('#contenidoPeliculas .genre-section');
+        seccionesPeliculas.forEach(seccion => {
+          seccion.style.display = 'block';
+        });
+        
+        console.log('🔄 Todas las secciones restauradas');
+      }
+
+      inicializarEventosTarjetas() {
+        // Inicializar eventos para todas las tarjetas (películas, series y animes)
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+          card.addEventListener('click', async () => {
+            // VERIFICAR SI HAY SESIÓN ACTIVA (IGUAL QUE PELÍCULAS)
+            const tieneSesion = await this.verificarSesion();
+            
+            if (!tieneSesion) {
+              this.mostrarModalLoginRequerido();
+              return;
+            }
+
+            // SI HAY SESIÓN, ABRIR EL MODAL COMPLETO
+            this.abrirModalCompleto(card);
+          });
+        });
+
+        // Configurar eventos del modal
+        this.configurarModal();
+      }
+
+      // MÉTODO PARA VERIFICAR SESIÓN (IGUAL QUE PELÍCULAS)
+      async verificarSesion() {
+        try {
+          if (window.supabase) {
+            const { data: { user }, error } = await window.supabase.auth.getUser();
+            if (error) {
+              console.error('Error verificando sesión:', error);
+              return false;
+            }
+            return !!user;
+          }
+          return false;
+        } catch (error) {
+          console.error('Error inesperado verificando sesión:', error);
+          return false;
+        }
+      }
+
+      // MÉTODO PARA MOSTRAR MODAL DE LOGIN REQUERIDO (IGUAL QUE PELÍCULAS)
+      mostrarModalLoginRequerido() {
+        const loginModal = document.createElement('dialog');
+        loginModal.className = 'modal login-required-modal improved-modal';
+        loginModal.innerHTML = `
+          <div class="modal-content improved-modal-content">
+            <div class="modal-header">
+              <div class="modal-icon">🔐</div>
+              <h2 class="modal-title">Iniciar Sesión Requerido</h2>
+            </div>
+            <div class="modal-body">
+              <p class="modal-message">Para ver los detalles y realizar compras, necesitas iniciar sesión.</p>
+            </div>
+            <div class="modal-footer improved-modal-footer">
+              <button id="btnIniciarSesion" class="btn-primary improved-btn-primary">Iniciar Sesión</button>
+              <button id="btnCerrarLoginModal" class="btn-secondary improved-btn-secondary">Cerrar</button>
+            </div>
+          </div>
+        `;
+
+        document.body.appendChild(loginModal);
+        loginModal.showModal();
+
+        loginModal.querySelector('#btnIniciarSesion').addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          loginModal.close();
+          setTimeout(() => {
+            loginModal.remove();
+            this.mostrarModalAuth();
+          }, 200);
+        });
+
+        loginModal.querySelector('#btnCerrarLoginModal').addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          loginModal.close();
+          setTimeout(() => loginModal.remove(), 200);
+        });
+
+        loginModal.addEventListener('click', (e) => {
+          if (e.target === loginModal) {
+            loginModal.close();
+            setTimeout(() => loginModal.remove(), 200);
+          }
+        });
+      }
+
+      mostrarModalAuth() {
+        const event = new CustomEvent('abrirModalAuth');
+        document.dispatchEvent(event);
+      }
+
+      // MÉTODO PARA ABRIR EL MODAL COMPLETO
+      abrirModalCompleto(card) {
+        const modal = document.getElementById('modal');
+        const modalImg = document.getElementById('modalImg');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalAuthor = document.getElementById('modalAuthor');
+        const modalYear = document.getElementById('modalYear');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalVideo = document.getElementById('modalVideo');
+
+        // Poblar el modal con los datos de la tarjeta
+        modalImg.src = card.dataset.img;
+        modalTitle.textContent = card.dataset.title;
+        modalAuthor.textContent = card.dataset.author;
+        modalYear.textContent = card.dataset.year;
+        modalPrice.textContent = card.dataset.price;
+        modalVideo.src = card.dataset.video;
+
+        // Mostrar el modal
+        modal.showModal();
+      }
+
+      // CONFIGURAR EVENTOS DEL MODAL - CORREGIDO PARA EVITAR DUPLICADOS
+      configurarModal() {
+        const modal = document.getElementById('modal');
+        const closeModal = document.getElementById('closeModal');
+        const addCart = document.getElementById('addCart');
+        const buyNow = document.getElementById('buyNow');
+
+        // Cerrar modal
+        closeModal.addEventListener('click', () => {
+          modal.close();
+          document.getElementById('modalVideo').src = '';
+        });
+
+        // Cerrar modal al hacer click fuera
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            modal.close();
+            document.getElementById('modalVideo').src = '';
+          }
+        });
+
+        // Botón Añadir al Carrito - CORREGIDO PARA EVITAR DUPLICADOS
+        addCart.addEventListener('click', async () => {
+          const tieneSesion = await this.verificarSesion();
+          if (!tieneSesion) {
+            this.mostrarModalLoginRequerido();
+            return;
+          }
+
+          // Obtener datos del modal actual
+          const itemData = {
+            title: document.getElementById('modalTitle').textContent,
+            price: parseFloat(document.getElementById('modalPrice').textContent),
+            img: document.getElementById('modalImg').src,
+            author: document.getElementById('modalAuthor').textContent,
+            year: document.getElementById('modalYear').textContent,
+            tipo: this.tipoActual
+          };
+
+          // Verificar si ya existe en el carrito
+          if (this.productoYaEnCarrito(itemData)) {
+            // 🔥 NO HACER NADA - simplemente cerrar el modal
+            modal.close();
+            document.getElementById('modalVideo').src = '';
+            return; // Salir sin añadir ni mostrar mensaje
+          }
+
+          // Disparar evento para añadir al carrito
+          const event = new CustomEvent('agregarAlCarrito', { detail: itemData });
+          document.dispatchEvent(event);
+
+          // 🔥 NOTIFICACIÓN: Añadido al carrito (solo si era nuevo)
+          notificationSystem.success('✅ Añadido al carrito 🛒', 1500);
+
+          // CERRAR EL MODAL INMEDIATAMENTE
+          setTimeout(() => {
+            modal.close();
+            document.getElementById('modalVideo').src = '';
+          }, 500);
+        });
+
+        // Botón Comprar Ahora - CORREGIDO CON NOTIFICACIÓN
+        buyNow.addEventListener('click', async () => {
+          const tieneSesion = await this.verificarSesion();
+          if (!tieneSesion) {
+            this.mostrarModalLoginRequerido();
+            return;
+          }
+
+          // Obtener datos del modal actual
+          const itemData = {
+            title: document.getElementById('modalTitle').textContent,
+            price: parseFloat(document.getElementById('modalPrice').textContent),
+            img: document.getElementById('modalImg').src,
+            author: document.getElementById('modalAuthor').textContent,
+            year: document.getElementById('modalYear').textContent,
+            tipo: this.tipoActual
+          };
+
+          // Disparar evento para compra directa
+          const event = new CustomEvent('comprarAhora', { detail: itemData });
+          document.dispatchEvent(event);
+
+          // 🔥 NOTIFICACIÓN CORREGIDA: Pedido realizado
+          notificationSystem.success('🎉 Pedido realizado con éxito!', 2000);
+
+          // Cerrar modal
+          modal.close();
+          document.getElementById('modalVideo').src = '';
+        });
+      }
+
+      // MÉTODO PARA VERIFICAR SI EL PRODUCTO YA ESTÁ EN EL CARRITO
+      productoYaEnCarrito(itemData) {
+        // Obtener el carrito actual desde localStorage
+        const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+        
+        // Verificar si ya existe un producto con el mismo título y tipo
+        return carrito.some(item => 
+          item.title === itemData.title && item.tipo === itemData.tipo
+        );
+      }
+
+      capitalizeFirstLetter(string) {
+        return string.charAt(0).toUpperCase() + string.slice(1);
+      }
+    }
+
+    // Inicializar cuando se cargue la página
+    document.addEventListener('DOMContentLoaded', () => {
+      new ContenidoDinamicoManager();
+    });
+
+    // ==============================
+    // CONFIGURACIÓN DE EVENTOS PARA NOTIFICACIONES DEL CARRITO
+    // ==============================
+    document.addEventListener('agregarAlCarrito', (e) => {
+      console.log('🛒 Producto añadido al carrito:', e.detail);
+      // La notificación se muestra desde el modal
+    });
+
+    document.addEventListener('comprarAhora', (e) => {
+      console.log('💰 Compra directa realizada:', e.detail);
+      // La notificación se muestra desde el modal
+    });
+
+    // Escuchar eventos del sistema de carrito
+    document.addEventListener('carritoVacio', () => {
+      notificationSystem.info('🛒 Carrito vacío', 2000);
+    });
+
+    document.addEventListener('compraExitosa', () => {
+      notificationSystem.success('🎉 ¡Compra realizada con éxito!', 3000);
+    });
+  </script>
+  <script>
+// 🔥 CONFIGURACIÓN DEL TEMA - CORREGIDA
+document.addEventListener('DOMContentLoaded', function() {
+    const themeToggle = document.querySelector(".theme-toggle");
+    const body = document.body;
+    
+    // Función para actualizar iconos
+    function actualizarIconosTema(isLight) {
+        const suns = document.querySelectorAll('.sun');
+        const moons = document.querySelectorAll('.moon');
+        
+        if (isLight) {
+            // Modo claro: mostrar luna, ocultar sol
+            suns.forEach(sun => sun.style.display = "none");
+            moons.forEach(moon => moon.style.display = "inline");
+        } else {
+            // Modo oscuro: mostrar sol, ocultar luna
+            suns.forEach(sun => sun.style.display = "inline");
+            moons.forEach(moon => moon.style.display = "none");
+        }
+    }
+    
+    if (themeToggle) {
+        themeToggle.addEventListener("click", function() {
+            // Obtener el tema actual
+            const isLight = body.classList.contains("light-mode");
+            
+            // Cambiar tema
+            if (isLight) {
+                body.classList.remove("light-mode");
+                localStorage.setItem("theme", "dark");
+                actualizarIconosTema(false); // Cambiar a modo oscuro
+            } else {
+                body.classList.add("light-mode");
+                localStorage.setItem("theme", "light");
+                actualizarIconosTema(true); // Cambiar a modo claro
+            }
+            
+            console.log('Tema cambiado en catálogo');
+        });
+    }
+    
+    // Aplicar tema guardado al cargar
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "light") {
+        body.classList.add("light-mode");
+        actualizarIconosTema(true);
+    } else {
+        actualizarIconosTema(false);
+    }
+});
+</script>
+</body>
+</html>

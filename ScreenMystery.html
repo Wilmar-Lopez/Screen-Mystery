@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScreenMystery</title>
+    <link rel="icon" href="./Imagenes/cuadro.jpeg" type="image/jpeg">
+
+    <link rel="stylesheet" href="./ScreenMystery.css">
+    <link rel="stylesheet" href="./auth.css">
+    <style>
+        /* ESTILOS MEJORADOS PARA RESULTADOS DE BÚSQUEDA EN INICIO */
+        .search-results-section {
+            max-width: 1200px;
+            margin: 20px auto 40px auto;
+            padding: 0 20px;
+            display: none;
+        }
+
+        .search-results-title {
+            color: #e63946;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #e63946;
+            padding-bottom: 10px;
+        }
+
+        .search-results-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .search-result-card {
+            width: 280px;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            background-color: #2a2a2a;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid #e63946;
+            position: relative;
+        }
+
+        .search-result-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .search-result-card figcaption {
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 12px 8px;
+            background-color: #1b1b1b;
+            color: #f2f2f2;
+            transition: background-color 0.3s ease;
+        }
+
+        .search-result-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(230, 57, 70, 0.3);
+        }
+
+        .search-result-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .search-result-card:hover figcaption {
+            background-color: #e63946;
+        }
+
+        /* Etiqueta del tipo de contenido */
+        .content-type-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 123, 255, 0.9);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .content-type-badge.pelicula { background: rgba(230, 57, 70, 0.9); }
+        .content-type-badge.serie { background: rgba(0, 184, 148, 0.9); }
+        .content-type-badge.anime { background: rgba(155, 89, 182, 0.9); }
+
+        .view-more-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #e63946, #007bff);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .view-more-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(230, 57, 70, 0.4);
+        }
+
+        .no-results {
+            text-align: center;
+            color: #f2f2f2;
+            font-size: 1.2rem;
+            padding: 40px;
+            background: rgba(43, 43, 43, 0.8);
+            border-radius: 10px;
+            border: 2px solid #e63946;
+            width: 100%;
+        }
+
+        .no-results p {
+            margin: 0;
+        }
+
+        /* Modo claro */
+        body.light-mode .search-result-card {
+            background-color: #fff;
+            border-color: #e63946;
+        }
+
+        body.light-mode .search-result-card figcaption {
+            background-color: #f8f8f8;
+            color: #333;
+        }
+
+        body.light-mode .search-result-card:hover figcaption {
+            background-color: #e63946;
+            color: #fff;
+        }
+
+        body.light-mode .no-results {
+            color: #333;
+            background: rgba(248, 248, 248, 0.9);
+        }
+
+        /* Animaciones para el buscador */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Ajuste para que los resultados estén más cerca del buscador */
+        .search-section {
+            margin-bottom: 0;
+            padding-bottom: 20px;
+        }
+
+        .content-type-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 123, 255, 0.9);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .content-type-badge.pelicula { background: rgba(230, 57, 70, 0.9); }
+        .content-type-badge.serie { background: rgba(0, 184, 148, 0.9); }
+        .content-type-badge.anime { background: rgba(155, 89, 182, 0.9); }
+    </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <!-- LOGO + NOMBRE -->
+    <section class="logo">
+      <img src="./Imagenes/cuadro.jpeg" alt="Logo" class="logo-img">
+      <span class="page-name">Pantalla Misteriosa</span>
+    </section>
+
+    <!-- MENÚ CENTRAL -->
+    <nav class="nav-center">
+      <a href="#" class="active">Inicio</a>
+      <a href="./Catalogo.html?tipo=peliculas">Películas</a>
+      <a href="./Catalogo.html?tipo=series">Series</a>
+      <a href="./Catalogo.html?tipo=animes">Animes</a>
+    </nav>
+
+    <!-- CONTROLES DERECHA -->
+    <section class="controls">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema">
+        <span class="sun">🌙</span>
+        <span class="moon">☀️</span>
+      </button>
+      <button class="lang-btn">Español / English</button>
+      <button class="login-btn">Iniciar Sesión</button>
+    </section>
+  </header>
+
+  <!-- BUSCADOR CENTRAL -->
+  <section class="search-section">
+    <form class="search-form" action="#" method="get">
+      <input type="text" class="search-input" name="query" placeholder="Buscar películas, series y animes..." autocomplete="off">
+      <button type="submit" class="search-btn">🔍</button>
+    </form>
+  </section>
+
+  <!-- SECCIÓN DE RESULTADOS DE BÚSQUEDA - MÁS CERCANA AL BUSCADOR -->
+  <section class="search-results-section" id="searchResults">
+    <h2 class="search-results-title" id="resultsTitle">Resultados de búsqueda</h2>
+    <div class="search-results-container" id="resultsContainer">
+      <!-- Aquí se mostrarán las tarjetas de resultados -->
+    </div>
+    <button class="view-more-btn" id="viewMoreBtn" style="display: none;">Ver más resultados</button>
+    <br>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <h2 class="footer-title">🎬 Pantalla Misteriosa</h2>
+      <p class="footer-text">Tu portal de películas, misterios y emociones.</p>
+      
+      <!-- Información del creador -->
+      <div class="creator-info">
+        <h3>Acerca del Creador</h3>
+        <p>Desarrollado por <strong>Wilmar López</strong>, apasionado por la programación y el mundo del cine. 🚀</p>
+        <p>📱 WhatsApp: <a href="https://wa.me/573223765805" target="_blank">+57 322 376 5805</a></p>
+        <p>✉️ Correo: <a href="mailto:lopezwilmar3036@gmail.com">lopezwilmar3036@gmail.com</a></p>
+      </div>
+
+      <p class="footer-copy">© 2025 MisterioEnPantalla — Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { supabase } from './supabase-config.js'
+    console.log('✅ Conectado a Supabase')
+  </script>
+  <script type="module" src="./auth-system.js"></script>
+  <script src="./Catalogo.js"></script>
+  
+  <!-- SCRIPT MEJORADO PARA EL BUSCADOR - BÚSQUEDA POR INICIO Y NAVEGACIÓN EXACTA -->
+  <script>
+    // 🔍 BUSCADOR MEJORADO - BÚSQUEDA POR INICIO DEL TÍTULO Y NAVEGACIÓN EXACTA
+    class SearchManagerInicio {
+        constructor() {
+            this.allResults = [];
+            this.init();
+        }
+
+        init() {
+            const searchInput = document.querySelector('.search-input');
+            const searchForm = document.querySelector('.search-form');
+            
+            if (searchInput) {
+                // Búsqueda en tiempo real con debounce para mejor rendimiento
+                searchInput.addEventListener('input', this.debounce((e) => {
+                    this.handleSearchInput(e.target.value);
+                }, 300));
+                
+                // Envío del formulario
+                if (searchForm) {
+                    searchForm.addEventListener('submit', (e) => this.handleSearchSubmit(e));
+                }
+                
+                console.log('🔍 Buscador de inicio activado - Búsqueda por INICIO del título');
+            }
+
+            // Configurar botón "Ver más"
+            const viewMoreBtn = document.getElementById('viewMoreBtn');
+            if (viewMoreBtn) {
+                viewMoreBtn.addEventListener('click', () => this.handleViewMore());
+            }
+        }
+
+        // Debounce para mejorar rendimiento en búsqueda en tiempo real
+        debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        handleSearchInput(searchTerm) {
+            const searchForm = document.querySelector('.search-form');
+            if (searchForm) {
+                if (searchTerm.length > 0) {
+                    searchForm.style.borderColor = '#007bff';
+                    searchForm.style.boxShadow = '0 0 15px rgba(0, 123, 255, 0.4)';
+                    
+                    // Realizar búsqueda por INICIO del título
+                    this.performSearch(searchTerm);
+                } else {
+                    searchForm.style.borderColor = '#e63946';
+                    searchForm.style.boxShadow = '0 0 10px #007bff40';
+                    
+                    // Ocultar resultados
+                    this.hideResults();
+                }
+            }
+        }
+
+        performSearch(searchTerm) {
+            const searchLower = searchTerm.toLowerCase().trim();
+            
+            console.log(`🔍 Buscando por INICIO: "${searchLower}"`);
+            
+            // 🆕 BÚSQUEDA SOLO POR INICIO DEL TÍTULO (startsWith)
+            const peliculasResults = this.movieDatabase.filter(item => 
+                item.title.toLowerCase().startsWith(searchLower)
+            ).map(item => ({ ...item, tipo: 'pelicula' }));
+
+            const seriesResults = this.seriesDatabase.filter(item => 
+                item.title.toLowerCase().startsWith(searchLower)
+            ).map(item => ({ ...item, tipo: 'serie' }));
+
+            const animesResults = this.animesDatabase.filter(item => 
+                item.title.toLowerCase().startsWith(searchLower)
+            ).map(item => ({ ...item, tipo: 'anime' }));
+
+            // Combinar todos los resultados
+            this.allResults = [
+                ...peliculasResults,
+                ...seriesResults,
+                ...animesResults
+            ];
+
+            console.log(`📊 Resultados encontrados: ${this.allResults.length}`);
+
+            // Mostrar resultados (máximo 6)
+            this.displayResults(this.allResults.slice(0, 6));
+        }
+
+        displayResults(results) {
+            const resultsSection = document.getElementById('searchResults');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const resultsTitle = document.getElementById('resultsTitle');
+            const viewMoreBtn = document.getElementById('viewMoreBtn');
+
+            if (results.length === 0) {
+                // Mostrar mensaje de no resultados
+                resultsContainer.innerHTML = `
+                    <div class="no-results">
+                        <p>No se encontraron resultados que empiecen con "${document.querySelector('.search-input').value}"</p>
+                        <p>Intenta con otras palabras clave.</p>
+                    </div>
+                `;
+                resultsTitle.textContent = 'Resultados de búsqueda';
+                viewMoreBtn.style.display = 'none';
+            } else {
+                // Mostrar tarjetas de resultados
+                resultsContainer.innerHTML = results.map(item => `
+                    <figure class="search-result-card" 
+                            data-title="${item.title}" 
+                            data-img="${item.img}" 
+                            data-author="${item.author}" 
+                            data-year="${item.year}" 
+                            data-price="${item.price}" 
+                            data-video="${item.video}"
+                            data-genre="${item.genre}"
+                            data-tipo="${item.tipo}">
+                        <div class="content-type-badge ${item.tipo}">
+                            ${this.getTipoTexto(item.tipo)}
+                        </div>
+                        <img src="${item.img}" alt="${item.title}" onerror="this.src='./Imagenes/cuadro.jpeg'">
+                        <figcaption>${item.title}</figcaption>
+                    </figure>
+                `).join('');
+
+                resultsTitle.textContent = `Resultados para "${document.querySelector('.search-input').value}" (${results.length} de ${this.allResults.length})`;
+                
+                // Mostrar botón "Ver más" si hay más de 6 resultados
+                if (this.allResults.length > 6) {
+                    viewMoreBtn.style.display = 'block';
+                    viewMoreBtn.textContent = `Ver más resultados (${this.allResults.length - 6} más)`;
+                } else {
+                    viewMoreBtn.style.display = 'none';
+                }
+
+                // Agregar event listeners a las tarjetas
+                this.addCardEventListeners();
+            }
+
+            // Mostrar sección de resultados
+            resultsSection.style.display = 'block';
+        }
+
+        getTipoTexto(tipo) {
+            const tipos = {
+                'pelicula': '🎬 Película',
+                'serie': '📺 Serie', 
+                'anime': '🇯🇵 Anime'
+            };
+            return tipos[tipo] || tipo;
+        }
+
+        // 🆕 MEJORADO: Navegación EXACTA - Abre solo la sección específica y muestra la tarjeta
+        addCardEventListeners() {
+            const cards = document.querySelectorAll('.search-result-card');
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const tipo = card.dataset.tipo;
+                    const genre = card.dataset.genre;
+                    const title = card.dataset.title;
+                    
+                    if (tipo && genre && title) {
+                        // 🎯 Navegación EXACTA: Abre solo la sección específica y muestra la tarjeta
+                        const urlParams = new URLSearchParams({
+                            tipo: `${tipo}s`,
+                            section: genre,
+                            highlight: title,
+                            expand: 'true' // Nueva bandera para expandir la sección
+                        });
+                        
+                        window.location.href = `./Catalogo.html?${urlParams.toString()}`;
+                    }
+                });
+            });
+        }
+
+        handleViewMore() {
+            const searchTerm = document.querySelector('.search-input').value;
+            // Redirigir al catálogo con el término de búsqueda
+            window.location.href = `./Catalogo.html?search=${encodeURIComponent(searchTerm)}`;
+        }
+
+        handleSearchSubmit(e) {
+            e.preventDefault();
+            const searchInput = document.querySelector('.search-input');
+            const searchTerm = searchInput.value.trim();
+            
+            if (searchTerm) {
+                // Ya estamos mostrando resultados en tiempo real, solo prevenir envío
+                this.performSearch(searchTerm);
+            } else {
+                // Efecto de shake si está vacío
+                const searchForm = document.querySelector('.search-form');
+                searchForm.style.animation = 'shake 0.5s ease';
+                setTimeout(() => {
+                    searchForm.style.animation = '';
+                }, 500);
+            }
+        }
+
+        hideResults() {
+            const resultsSection = document.getElementById('searchResults');
+            resultsSection.style.display = 'none';
+        }
+
+        // BASE DE DATOS COMPLETA DE PELÍCULAS
+        movieDatabase = [
+            // ROMANCE
+            { title: 'Culpa Nuestra', img: './Imagenes/romance/Culpa-Nuestra.jpeg', author: 'Mercedes Ron', year: '2023', price: '12.99', video: 'https://drive.google.com/file/d/1kxWKtTV2I3uAVdKOGJ5-GaDW7omljlqL/preview', genre: 'romance' },
+            { title: 'A Pesar de Ti', img: './Imagenes/romance/Apesar-de-Ti.jpeg', author: 'Colleen Hoover', year: '2023', price: '11.99', video: 'https://drive.google.com/file/d/1KWsAw99vPPT4e_5zI9IYkaD9yhP-0kVJ/preview', genre: 'romance' },
+            { title: 'Como Si Fuera la Primera Vez', img: './Imagenes/romance/Como-Si-Fuera-la-Primera-vez.jpg', author: 'Adam Sandler, Drew Barrymore', year: '2004', price: '9.99', video: 'https://drive.google.com/file/d/1Qz9aYc9rdpq4i1Sf95JJOdOnB4-l913W/preview', genre: 'romance' },
+            { title: 'Desconocidos', img: './Imagenes/romance/Desconocidos.jpg', author: 'Andrew Haigh', year: '2023', price: '13.99', video: 'https://drive.google.com/file/d/1ew63pimkcJ-LDDn0b5Aes8sDSpRlYe91/preview', genre: 'romance' },
+            { title: 'Descubriendo el Amor', img: './Imagenes/romance/Descubriendo-el-Amor.jpg', author: 'Director Desconocido', year: '2022', price: '10.99', video: 'https://drive.google.com/file/d/1A11XdwqhjqJNqKV8VFgGhLJYpgWeJXKq/preview', genre: 'romance' },
+            { title: 'La Idea de Ti', img: './Imagenes/romance/La-Idea-de-Ti.png', author: 'Amazon Original', year: '2024', price: '14.99', video: 'https://drive.google.com/file/d/14puUk1hAkUHGnZqaOiLjBogjk14xqtPX/preview', genre: 'romance' },
+
+            // COMEDIA
+            { title: 'Shrek', img: './Imagenes/comedia/Shrek.jpeg', author: 'Andrew Adamson, Vicky Jenson', year: '2001', price: '11.99', video: 'https://drive.google.com/file/d/11Hl5peW9kOF2ObIe8UfxqeY9fvRKAPLY/preview', genre: 'comedia' },
+            { title: 'Supercool', img: './Imagenes/comedia/Supercool.jpeg', author: 'Greg Mottola', year: '2007', price: '10.99', video: 'https://drive.google.com/file/d/1lv_wwuiFUu8XzEL7yTbW6bU86y9quR4X/preview', genre: 'comedia' },
+            { title: '¿Qué Pasó Ayer?', img: './Imagenes/comedia/Qué pasó ayer.jpg', author: 'Todd Phillips', year: '2009', price: '12.99', video: 'https://drive.google.com/file/d/1a1HgDGEiEVdabu9lkD7ueNAH38ixMINr/preview', genre: 'comedia' },
+            { title: 'Malditos Vecinos', img: './Imagenes/comedia/Malditos vecinos.jpeg', author: 'Nicholas Stoller', year: '2014', price: '13.99', video: 'https://drive.google.com/file/d/1iq2rDt2pIS_pB-8JIRpgQB4gZfTOLFWT/preview', genre: 'comedia' },
+            { title: 'Como Perder a un Chico en 10 Días', img: './Imagenes/comedia/Como perder a un chico en 10 días.jpeg', author: 'Donald Petrie', year: '2003', price: '9.99', video: 'https://drive.google.com/file/d/1zwPw3uwDI7RlqFvtuy2rqtPMxLEfT9ld/preview', genre: 'comedia' },
+            { title: 'Los Cazafantasmas', img: './Imagenes/comedia/Los Cazafantasmas.jpeg', author: 'Ivan Reitman', year: '1984', price: '8.99', video: 'https://drive.google.com/file/d/1vq0yOBZlyh_V94W97RLHjLlCggvtebeL/preview', genre: 'comedia' },
+
+            // FICCIÓN
+            { title: 'Gigantes de Acero', img: './Imagenes/ficcion/Gigantes de Acero.jpeg', author: 'Shawn Levy', year: '2011', price: '14.99', video: 'https://drive.google.com/file/d/1sqggwlKs5VflLgRqFx8H7Afy2HdevGoo/preview', genre: 'ficcion' },
+            { title: 'Los 4 Fantásticos', img: './Imagenes/ficcion/los 4 fantasticos.jpeg', author: 'Josh Trank', year: '2015', price: '13.99', video: 'https://drive.google.com/file/d/1uoG41EpB4pQHG4x_rgPpM-So7YtwXYZT/preview', genre: 'ficcion' },
+            { title: 'Superman', img: './Imagenes/ficcion/Superman.jpeg', author: 'Zack Snyder', year: '2013', price: '15.99', video: 'https://drive.google.com/file/d/1AluiDjLfGrk4YKDwx3OZLkZiihHdw-KY/preview', genre: 'ficcion' },
+            { title: 'Torque', img: './Imagenes/ficcion/Torque.jpeg', author: 'Joseph Kahn', year: '2004', price: '11.99', video: 'https://drive.google.com/file/d/1b0WdBhlXwKNGBMZekjoYuzg76Daw45q_/preview', genre: 'ficcion' },
+            { title: 'Transformers', img: './Imagenes/ficcion/Transformers.jpeg', author: 'Michael Bay', year: '2007', price: '16.99', video: 'https://drive.google.com/file/d/1eOdcmlfcoou_NiWLzQE7f5RKbQ3Sp-zh/preview', genre: 'ficcion' },
+            { title: 'Yo Robot', img: './Imagenes/ficcion/Yo Robot.jpeg', author: 'Alex Proyas', year: '2004', price: '14.49', video: 'https://drive.google.com/file/d/1cZcDBy6hBmuHHp94kVsMzvvozAhywHiC/preview', genre: 'ficcion' },
+
+            // ACCIÓN
+            { title: 'Acción Policial', img: './Imagenes/accion/Accion Policial.jpeg', author: 'Jean-François Richet', year: '2023', price: '12.99', video: 'https://drive.google.com/file/d/1F2-yQq1_Etp6JwL9hgsz0sJn9RUnfG1J/preview', genre: 'accion' },
+            { title: 'El Exterminador', img: './Imagenes/accion/El Exterminador.jpg', author: 'David Ayer', year: '2023', price: '14.99', video: 'https://drive.google.com/file/d/10gzRMeD0FUfnK_sQJF0ZHLyc_wAa6iMc/preview', genre: 'accion' },
+            { title: 'El Francotirador', img: './Imagenes/accion/El Francotirador.jpeg', author: 'Clint Eastwood', year: '2014', price: '13.49', video: 'https://drive.google.com/file/d/1mmt6TV-yKZ17rOSE5k9yl-J6Q9ibH3va/preview', genre: 'accion' },
+            { title: 'Misión de Rescate', img: './Imagenes/accion/Misión de Rescate.jpeg', author: 'Sam Hargrave', year: '2020', price: '11.99', video: 'https://drive.google.com/file/d/1wXld_D6QAnCG8U081f3lIVFRengJ1iG4/preview', genre: 'accion' },
+            { title: 'Misión Imposible 8 - Sentencia Final', img: './Imagenes/accion/Misión Imposible 8 - Sentencia Final.jpeg', author: 'Christopher McQuarrie', year: '2025', price: '16.99', video: 'https://drive.google.com/file/d/1iuh27iBr3ZF0ZRlruidaNhMFcW9jtLu9/preview', genre: 'accion' },
+            { title: 'Venganza Conexión Estambul', img: './Imagenes/accion/Venganza Conexión Estambul.jpeg', author: 'Daniel Zirilli', year: '2023', price: '12.49', video: 'https://drive.google.com/file/d/1DgR2-vlh0IBZPmpLNbtmcJXvxIRS24_x/preview', genre: 'accion' },
+
+            // TERROR
+            { title: 'Annabelle', img: './Imagenes/terror/Annabelle.jpeg', author: 'John R. Leonetti', year: '2014', price: '13.99', video: 'https://drive.google.com/file/d/1D4CftFwpe8eoBmSop3xJGThyJrv-EyFG/preview', genre: 'terror' },
+            { title: 'It', img: './Imagenes/terror/It.jpeg', author: 'Andy Muschietti', year: '2017', price: '14.99', video: 'https://drive.google.com/file/d/1ribZZvLh9hNZhg-o39XuWv0BLkNoqt2D/preview', genre: 'terror' },
+            { title: 'Juega Conmigo', img: './Imagenes/terror/Juega Conmigo.jpeg', author: 'Silvina Schnicer', year: '2023', price: '12.99', video: 'https://drive.google.com/file/d/10zCSJzPtwe-Mof6UsEmdS7B4E-kRve20/preview', genre: 'terror' },
+            { title: 'La Maldición de Chucky', img: './Imagenes/terror/La Maldicion de Chucky.jpeg', author: 'Don Mancini', year: '2013', price: '11.99', video: 'https://drive.google.com/file/d/1BJJY0mkz8Q0cyR8lIyg5pM2dPS-1Z_LP/preview', genre: 'terror' },
+            { title: 'Pesadilla en el Infierno', img: './Imagenes/terror/Pesadilla en el Infierno.jpeg', author: 'Eli Roth', year: '2023', price: '13.49', video: 'https://drive.google.com/file/d/1c3C4DwvMcLN2IRauFvMjl3f3VZUtTitd/preview', genre: 'terror' },
+            { title: 'Freddy Krueger', img: './Imagenes/terror/Freddy Krueguer.jpeg', author: 'Wes Craven', year: '1984', price: '15.99', video: 'https://drive.google.com/file/d/1QcLCYJy2H9r5lPUZP57zRbkbr1GTIUKM/preview', genre: 'terror' }
+        ];
+
+        // 🆕 BASE DE DATOS COMPLETA DE SERIES
+        seriesDatabase = [
+            // DRAMA
+            { title: 'Los Soprano', img: './Series/Drama/Los Soprano.jpg', author: 'David Chase', year: '1999', price: '14.99', video: 'https://drive.google.com/file/d/1VD4e4EMxSq8Vyrn--enJpchBmmRzCeCA/preview', genre: 'drama' },
+            { title: 'Peaky Blinders', img: './Series/Drama/Peaky Blinders.jpg', author: 'Steven Knight', year: '2013', price: '15.99', video: 'https://drive.google.com/file/d/1W0xm_dqYk3DmrdMlrYMWgEaZJDGt_A_v/preview', genre: 'drama' },
+            { title: 'Vikingos', img: './Series/Drama/Vikingos.jpg', author: 'Michael Hirst', year: '2013', price: '14.99', video: 'https://drive.google.com/file/d/1pgF3ueDPY0NpwqYnEr408i-BDkyEHASO/preview', genre: 'drama' },
+            { title: 'Euforia', img: './Series/Drama/Euforia.jpg', author: 'Sam Levinson', year: '2019', price: '13.99', video: 'https://drive.google.com/file/d/1HaCBW7Y1mL8GVMaUtAnYWRPcZ8wy1Pzn/preview', genre: 'drama' },
+            { title: 'Sucesión', img: './Series/Drama/Sucesion.jpg', author: 'Jesse Armstrong', year: '2018', price: '15.49', video: 'https://drive.google.com/file/d/1ZOeLtQ1Gm_Vw8Mq6sECLKUfRQeSIzIuq/preview', genre: 'drama' },
+            { title: 'Juego de Tronos', img: './Series/Drama/Juego de Tronos.jpg', author: 'David Benioff y D.B. Weiss', year: '2011', price: '16.99', video: 'https://drive.google.com/file/d/1tiwwnoLr9G_InKSZJjVDqsjpndUjk-Rx/preview', genre: 'drama' },
+
+            // SUSPENSO
+            { title: 'Oscuro', img: './Series/Suspenso/Oscuro.jpg', author: 'Baran bo Odar y Jantje Friese', year: '2017', price: '14.99', video: 'https://drive.google.com/file/d/1YxlN8dDt8y_h8BBjiEShXDRAHPMvHG82/preview', genre: 'suspenso' },
+            { title: 'La Casa de Papel', img: './Series/Suspenso/La Casa de Papel.jpg', author: 'Álex Pina', year: '2017', price: '15.99', video: 'https://drive.google.com/file/d/174Y7ncB-cTnxr1JlakKm0sTkoS9OXGMp/preview', genre: 'suspenso' },
+            { title: 'Tú', img: './Series/Suspenso/Tu.jpg', author: 'Greg Berlanti y Sera Gamble', year: '2018', price: '13.99', video: 'https://drive.google.com/file/d/18fe0KD69ovYDYKRduCsvhi8jJSQnDElN/preview', genre: 'suspenso' },
+            { title: 'Dexter', img: './Series/Suspenso/Dexter.jpg', author: 'James Manos Jr.', year: '2006', price: '12.99', video: 'https://drive.google.com/file/d/1decR6CYFPaCF_SeSYDJRJWuanRGHgHdg/preview', genre: 'suspenso' },
+            { title: 'Detective Verdadero', img: './Series/Suspenso/Detective Verdadero.jpg', author: 'Nic Pizzolatto', year: '2014', price: '14.49', video: 'https://drive.google.com/file/d/1_sZvfwn59tIXaGtPUkYuEOWP_XNHvxjN/preview', genre: 'suspenso' },
+            { title: 'El Inocente', img: './Series/Suspenso/El Inocente.jpg', author: 'Oriol Paulo', year: '2021', price: '13.99', video: 'https://drive.google.com/file/d/1Bn9c92Ev8srd-F3EWtG6EVF6eD1F8su3/preview', genre: 'suspenso' },
+
+            // TERROR
+            { title: 'Marianne', img: './Series/Terror/Marianne.png', author: 'Samuel Bodin', year: '2019', price: '13.99', video: 'https://drive.google.com/file/d/1YqpOZwNhInofX410wtXHgPh5WCBjtxVZ/preview', genre: 'terror' },
+            { title: 'Historias de Horror Americanas', img: './Series/Terror/Historias de Horror Americanas.jpg', author: 'Ryan Murphy y Brad Falchuk', year: '2011', price: '14.99', video: 'https://drive.google.com/file/d/1hZSDVlPwaXsx7UtEk2gtjYdpLmShbCv5/preview', genre: 'terror' },
+            { title: 'Los Muertos Vivientes', img: './Series/Terror/Los Muertos Vivientes.jpg', author: 'Frank Darabont', year: '2010', price: '15.99', video: 'https://drive.google.com/file/d/1G2JmC99A22I7yYevf-ZKsFR9y25p3623/preview', genre: 'terror' },
+            { title: 'Cosas Extrañas', img: './Series/Terror/Cosas Extrañas.jpg', author: 'Los Hermanos Duffer', year: '2016', price: '16.49', video: 'https://drive.google.com/file/d/1EuB7H92c6tV-9eKdB4dKcLouPzjtKZVV/preview', genre: 'terror' },
+            { title: 'El Gabinete de Curiosidades de Guillermo del Toro', img: './Series/Terror/El Gabinete de Curiosidades de Guillermo del Toro.jpg', author: 'Guillermo del Toro', year: '2022', price: '14.99', video: 'https://drive.google.com/file/d/1AorsCJIXQSPjesWO08K-k2WIcHxO0LZT/preview', genre: 'terror' },
+            { title: 'Archivo 81', img: './Series/Terror/Archivo 81.jpg', author: 'Rebecca Sonnenshine', year: '2022', price: '13.49', video: 'https://drive.google.com/file/d/1BJFWcZAY5cpAAdAPbPEdOkoO9PjReF2I/preview', genre: 'terror' },
+
+            // ROMANCE
+            { title: 'Los Bridgerton', img: './Series/Romance/Los Bridgerton.jpg', author: 'Chris Van Dusen', year: '2020', price: '14.99', video: 'https://drive.google.com/file/d/15tj52fhSn64F09snZPKQ6BnoQIO7akes/preview', genre: 'romance' },
+            { title: 'Emily en París', img: './Series/Romance/Emily en París.jpg', author: 'Darren Star', year: '2020', price: '13.99', video: 'https://drive.google.com/file/d/1PNqmulTuX6Sjezk8816R0O3Aj8m_9bDY/preview', genre: 'romance' },
+            { title: 'Personas Normales', img: './Series/Romance/Personas Normales.jpg', author: 'Lenny Abrahamson y Hettie Macdonald', year: '2020', price: '12.99', video: 'https://drive.google.com/file/d/1p6FcW_y4KkqGD-8VVvdRV7tKFEEbUULK/preview', genre: 'romance' },
+            { title: 'Gambito de Dama', img: './Series/Romance/Gambito de Dama.jpg', author: 'Scott Frank y Allan Scott', year: '2020', price: '14.49', video: 'https://drive.google.com/file/d/1RVjqruC3aG4cNQvwwGD__FnsGr6eLIp2/preview', genre: 'romance' },
+            { title: 'Rompecorazones', img: './Series/Romance/Rompecorazones.jpg', author: 'Alice Oseman', year: '2022', price: '13.99', video: 'https://drive.google.com/file/d/1b0ORnBuAwW6E6SpQqAgrg9lCUMfjHBzN/preview', genre: 'romance' },
+            { title: 'Anatomía de Grey', img: './Series/Romance/Anatomía de Grey.webp', author: 'Shonda Rhimes', year: '2005', price: '15.99', video: 'https://drive.google.com/file/d/1auVNIncywn3wjEGV97NTWdPCPD8y1z6w/preview', genre: 'romance' },
+
+            // CIENCIA FICCIÓN
+            { title: 'Espejo Negro', img: './Series/Ciencia Ficción/Espejo Negro.jpg', author: 'Charlie Brooker', year: '2011', price: '14.99', video: 'https://drive.google.com/file/d/12YgVoUd4m06noZLoHwvkDSh15lyyGbXm/preview', genre: 'ciencia-ficcion' },
+            { title: 'El Mandaloriano', img: './Series/Ciencia Ficción/El Mandaloriano.jpg', author: 'Jon Favreau', year: '2019', price: '15.99', video: 'https://drive.google.com/file/d/1Zng7CHcHnJ8lES8hyhpxMxxdwL4O7RzK/preview', genre: 'ciencia-ficcion' },
+            { title: 'Viaje a las Estrellas: Descubrimiento', img: './Series/Ciencia Ficción/Viaje a las Estrellas Descubrimiento.webp', author: 'Bryan Fuller y Alex Kurtzman', year: '2017', price: '14.49', video: 'https://drive.google.com/file/d/1HwHaRLeJCC9cHLwvsrFX3Cj32BeFJvIh/preview', genre: 'ciencia-ficcion' },
+            { title: 'Doctor Who', img: './Series/Ciencia Ficción/Doctor Who.webp', author: 'Russell T Davies', year: '2005', price: '13.99', video: 'https://drive.google.com/file/d/1lVWgKwovuyikyIvlGzv9tDhdzgQitxr6/preview', genre: 'ciencia-ficcion' },
+            { title: 'Separación', img: './Series/Ciencia Ficción/Separacion.jpg', author: 'Dan Erickson', year: '2022', price: '14.99', video: 'https://drive.google.com/file/d/1OCnKGnAiRFe6pV2GGN2i_SaumRpmbh7M/preview', genre: 'ciencia-ficcion' },
+            { title: 'Consecuencias', img: './Series/Ciencia Ficción/Consecuencias.avif', author: 'Graham Wagner y Geneva Robertson-Dworet', year: '2024', price: '15.49', video: 'https://drive.google.com/file/d/1fv7hoY3KN5A3c6d9tum1MG4zuOtA4qQ_/preview', genre: 'ciencia-ficcion' }
+        ];
+
+        // 🆕 BASE DE DATOS COMPLETA DE ANIMES
+        animesDatabase = [
+            { title: 'Fullmetal Alchemist Brotherhood', img: './Anime/Fullmetal Alchemist Brotherhood.jpg', author: 'Hiromu Arakawa', year: '2009', price: '14.99', video: 'https://drive.google.com/file/d/1zsXctRwZGayr7pZg5COZHQs9hX3SShkK/preview', genre: 'animes' },
+            { title: 'Ataque a los Titanes (Shingeki no Kyojin)', img: './Anime/Ataque a los Titanes.jpg', author: 'Hajime Isayama', year: '2013', price: '15.99', video: 'https://drive.google.com/file/d/18vRGmwR_-jYVdI-PQSoliV2gSvd5pQw0/preview', genre: 'animes' },
+            { title: 'Death Note', img: './Anime/Death Note.jpg', author: 'Tsugumi Ohba', year: '2006', price: '12.99', video: 'https://drive.google.com/file/d/1z_czPg_Pe5Mb8CjWiB8osS1IT8oDSvQy/preview', genre: 'animes' },
+            { title: 'Cowboy Bebop', img: './Anime/Cowboy Bebop.jpg', author: 'Hajime Yatate', year: '2006', price: '13.99', video: 'https://drive.google.com/file/d/1lTJzMuhnh5MgK-HFu2yG6M8vJSdgibXv/preview', genre: 'animes' },
+            { title: 'Steins;Gate', img: './Anime/Steins;Gate.jpg', author: 'Nic Pizzolatto', year: '1998', price: '14.49', video: 'https://drive.google.com/file/d/1N6Qfp0N1x_gQ3V950z9QPQgX0a-nkFMN/preview', genre: 'animes' },
+            { title: 'One Piece', img: './Anime/One Piece.jpg', author: 'Eiichirō Oda', year: '1999', price: '16.99', video: 'https://drive.google.com/file/d/1p6il2tDTVods9d_a8uVjqwOPn_KNnY0D/preview', genre: 'animes' },
+            { title: 'Code Geass', img: './Anime/Code Geass Lelouch of the Rebellion.jpg', author: 'Ichirō Ōkouchi', year: '2006', price: '13.99', video: 'https://drive.google.com/file/d/11SC3Nkw4vbKj2aQaJP_viQeWZeh_Sdp6/preview', genre: 'animes' },
+            { title: 'Hunter x Hunter', img: './Anime/Hunter x Hunter.jpg', author: 'Yoshihiro Togashi', year: '2011', price: '15.49', video: 'https://drive.google.com/file/d/1F0Geq356941BHYSpZuhTQ3Xa-20xoZzy/preview', genre: 'animes' },
+            { title: 'Neon Genesis Evangelion', img: './Anime/Neon Genesis Evangelion.jpg', author: 'Hideaki Anno', year: '1995', price: '14.99', video: 'https://drive.google.com/file/d/1AGyC9e1I6x3dFb0yHO76pM_bYCElnR_a/preview', genre: 'animes' },
+            { title: 'Dragon Ball Z', img: './Anime/Dragon Ball Z.jpg', author: 'Akira Toriyama', year: '1989', price: '13.99', video: 'https://drive.google.com/file/d/1DM9OB_aHtkU0QCXgb3hEO2lLaM8ncIxv/preview', genre: 'animes' },
+            { title: 'Monster', img: './Anime/Monster.jpg', author: 'Naoki Urasawa', year: '2004', price: '14.99', video: 'https://drive.google.com/file/d/1oZGmOzLP4E9mRPyiAJTDaB2z6PBOWTdJ/preview', genre: 'animes' },
+            { title: 'Haikyu Los Ases del Vóley', img: './Anime/Haikyu Los Ases del Voley.jpg', author: 'Haruichi Furudate', year: '2014', price: '13.49', video: 'https://drive.google.com/file/d/1bNG0yA4uF_GZFQOi8TsP6wm3JYutGnPA/preview', genre: 'animes' },
+            { title: 'Demon Slayer: Kimetsu no Yaiba', img: './Anime/Demon Slayer Kimetsu no Yaiba.jpg', author: 'Koyoharu Gotōge', year: '2019', price: '15.99', video: 'https://drive.google.com/file/d/11POtSLucmpxbys2myy_OkAALjOdbpUnc/preview', genre: 'animes' },
+            { title: 'Jujutsu Kaisen', img: './Anime/Jujutsu Kaisen.jpg', author: 'Gege Akutami', year: '2020', price: '14.99', video: 'https://drive.google.com/file/d/1l0n6e9A_SZlvV4b3dviE8NiDl1zAn9_d/preview', genre: 'animes' },
+            { title: 'Spy x Family', img: './Anime/Spy x Family.jpg', author: 'Tatsuya Endō', year: '2022', price: '13.99', video: 'https://drive.google.com/file/d/1-oDSBR8StjIBkB9OQ5qNhGPb1gnixgtt/preview', genre: 'animes' }
+        ];
+    }
+
+    // Inicializar cuando se cargue la página
+    document.addEventListener('DOMContentLoaded', () => {
+        new SearchManagerInicio();
+    });
+  </script>
+</body>
+</html>
